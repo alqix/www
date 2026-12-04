@@ -28,8 +28,8 @@
     * {
       box-sizing: border-box;
       border-radius: 0 !important;
-      -webkit-font-smoothing: none;
-      -moz-osx-font-smoothing: grayscale;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: auto;
     }
 
     html {
@@ -43,13 +43,12 @@
       min-height: 100vh;
       background-color: var(--bg-night);
       color: var(--text-primary);
-      font-family: 'Pixelify Sans', 'JetBrains Mono', monospace;
-      font-size: 13.5px;
-      line-height: 1.15;
-      letter-spacing: 0.01em;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
       overflow-x: hidden;
       position: relative;
-      image-rendering: pixelated;
     }
 
     #rain-canvas {
@@ -71,11 +70,19 @@
     }
 
     .font-vt {
-      font-family: 'Pixelify Sans', 'JetBrains Mono', monospace;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -0.015em;
     }
 
     .font-mono-tight {
-      font-family: 'JetBrains Mono', 'Pixelify Sans', monospace;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: -0.02em;
+    }
+
+    .blog-mono-copy {
+      font-family: 'JetBrains Mono', monospace;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: auto;
     }
 
     /* Chunky pixel header for ALQIX matching reference top title */
@@ -475,15 +482,33 @@
     .stars-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       width: 100%;
-      padding: 0 3px;
-      font-family: 'Pixelify Sans', 'JetBrains Mono', monospace;
-      font-size: 13.5px;
-      line-height: 1.18;
+      padding: 2px 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
       color: var(--cyan);
       text-align: left;
       cursor: pointer;
+    }
+
+    .stars-row .bookmark-star-icon {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      color: #ffd86b;
+      fill: rgba(255, 216, 107, 0.14);
+      filter: drop-shadow(0 0 3px rgba(255, 216, 107, 0.35));
+      transition: transform 0.14s ease, fill 0.14s ease, filter 0.14s ease;
+    }
+
+    .stars-row:hover .bookmark-star-icon,
+    .stars-row.active .bookmark-star-icon {
+      fill: #ffd86b;
+      filter: drop-shadow(0 0 6px rgba(255, 216, 107, 0.8));
+      transform: scale(1.1);
     }
 
     .stars-row:hover,
@@ -579,7 +604,7 @@
     <!-- Top chunky pixel header: alqix -->
     <header class="mt-2 mb-4 text-center select-none">
       <h1 class="alqix-top-banner">alq<span class="alqix-letter-i">i</span><span class="alqix-letter-x">x</span></h1>
-      <div class="mt-2 font-silk text-[10px] text-[#738c86]">
+      <div class="mt-2 text-[14px] text-[#738c86]" style="font-family: 'Pixelify Sans', monospace;">
         <span>宇宙</span> • <span>HOMEPAGE</span>
       </div>
     </header>
@@ -601,16 +626,16 @@
 
           <div class="p-2">
             <!-- Intro paragraph + Some quick facts -->
-            <div class="min-w-0 text-[15px] leading-[1.18]">
-              <p class="mb-1.5">
+            <div class="min-w-0 text-[13px] leading-[1.52] tracking-[-0.01em]">
+              <p class="mb-2">
                 This is my little website and blog. It's inspired by dimden.dev. It was created for personal notes, blogs and small web experiments.
               </p>
-              <p class="mb-1.5">
+              <p class="mb-2">
                 I'm a developer who codes random tools, self-hosts Linux services, and learns guitar. You can find more about me on <a href="about" class="indie-link">about</a> page
               </p>
 
-              <div class="text-[#d6e9e4] mb-0.5">Some quick facts:</div>
-              <ul class="list-disc pl-4 space-y-0 text-[#b6ccc6]">
+              <div class="text-[#d6e9e4] font-semibold mb-1">Some quick facts:</div>
+              <ul class="list-disc pl-4 space-y-1 text-[#c2d6d1]">
                 <li>I'm <span class="text-[#4df2c3]">alqix</span>, building and hosting projects on <span class="text-[#57e5ca]">alqix.com</span>.</li>
                 <li>I enjoy listening to Guns N' Roses, cycling, and quiet night rain.</li>
                 <li>I like experimenting with UI layouts, Linux, and lightweight utilities.</li>
@@ -785,18 +810,18 @@
             </a>
           </div>
 
-          <div class="p-1.5 flex items-center gap-2">
+          <div class="p-2 flex items-center gap-2.5">
             <div
               id="song-thumb"
-              class="w-9 h-9 shrink-0 border border-[#2c413e] bg-[#141c1f] flex items-center justify-center font-silk text-xs text-[#c4d6d1]"
+              class="w-14 h-14 shrink-0 border border-[#2c413e] bg-[#141c1f] flex items-center justify-center font-silk text-base text-[#c4d6d1]"
             >
               ♪
             </div>
-            <div class="min-w-0 flex-1 leading-[1.12]">
-              <div id="song-name" class="text-[14px] font-bold text-[#e2f2ee] truncate">
+            <div class="min-w-0 flex-1 leading-[1.35] space-y-0.5">
+              <div id="song-name" class="text-[13px] font-bold text-[#e2f2ee] truncate">
                 No track loaded
               </div>
-              <div id="song-sub" class="text-[12.5px] text-[#738c86] truncate">
+              <div id="song-sub" class="text-[11.5px] text-[#738c86] truncate">
                 Awaiting live track data
               </div>
             </div>
@@ -1744,15 +1769,15 @@
           const postUrl = `blog?post=${encodeURIComponent(p.id)}`;
           const dateLabel = p.date ? ` — ${esc(p.date)}` : '';
           const summaryHtml = p.summary
-            ? `<div class="pl-3 pt-0.5 pb-1 text-[13.5px] leading-[1.22] text-[#8ba69f]">${esc(p.summary)}</div>`
+            ? `<div class="blog-mono-copy pl-3 pt-0.5 pb-1 text-[12.5px] leading-[1.35] text-[#8ba69f]">${esc(p.summary)}</div>`
             : '';
           return `
             <li class="py-0.5">
               <div>
-                <a href="${esc(postUrl)}" class="indie-link text-left">
-                  &gt;${esc(p.title)}
+                <a href="${esc(postUrl)}" class="blog-mono-copy text-[13.5px] indie-link text-left">
+                  &gt; ${esc(p.title)}
                 </a>
-                <span class="text-[#9bb5af]">${dateLabel}</span>
+                <span class="font-mono-tight text-[12px] text-[#9bb5af]">${dateLabel}</span>
               </div>
               ${summaryHtml}
             </li>
@@ -1785,7 +1810,14 @@
             onclick="onStarClick('${item.action}', '${esc(item.label)}', ${idx})"
             class="stars-row ${item.action === 'home' ? 'active' : ''}"
           >
-            <span class="text-[#ffd86b]">☆</span>
+            <svg class="bookmark-star-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M8 1.5l1.95 4.12 4.55.62-3.32 3.16.82 4.52L8 11.72l-4 2.2.82-4.52L1.5 6.24l4.55-.62L8 1.5z"
+                stroke="currentColor"
+                stroke-width="1.35"
+                stroke-linejoin="miter"
+              />
+            </svg>
             <span>${esc(item.label)}</span>
           </button>
         `).join('');
