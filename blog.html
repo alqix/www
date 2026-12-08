@@ -9,25 +9,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    /* Match alqix' space night sky, charcoal panels, and 1px mint/cyan borders */
+    /* Match alqix' space night sky, charcoal panels, and 1px steel-navy/cyan borders */
     :root {
       --bg-night: #040708;
       --bg-panel: rgba(6, 10, 12, 0.92);
       --bg-panel-solid: #070c0e;
-      --border-frame: #2c413e;
-      --border-bright: #48b89f;
+      --border-frame: #274463;
+      --border-bright: #4fa9e8;
       --mint: #4df2c3;
-      --cyan: #57e5ca;
-      --text-primary: #c4d6d1;
-      --text-dim: #738c86;
+      --cyan: #67d6ff;
+      --text-primary: #c4d7eb;
+      --text-dim: #7996b8;
       --moon-amber: #ffd86b;
     }
 
     * {
       box-sizing: border-box;
       border-radius: 0 !important;
-      -webkit-font-smoothing: none;
-      -moz-osx-font-smoothing: grayscale;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: auto;
     }
 
     html {
@@ -41,13 +41,12 @@
       min-height: 100vh;
       background-color: var(--bg-night);
       color: var(--text-primary);
-      font-family: 'Pixelify Sans', 'JetBrains Mono', monospace;
-      font-size: 14px;
-      line-height: 1.25;
-      letter-spacing: 0.01em;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
       overflow-x: hidden;
       position: relative;
-      image-rendering: pixelated;
     }
 
     #rain-canvas {
@@ -75,8 +74,8 @@
     /* JetBrains Mono for readable blog post body text, titles, and summaries */
     .blog-prose {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 14.5px;
-      line-height: 1.65;
+      font-size: 14px;
+      line-height: 1.62;
       color: #d6e5e1;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: auto;
@@ -96,64 +95,69 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 2px 6px;
-      font-family: 'Silkscreen', 'Pixelify Sans', monospace;
-      font-size: 9px;
-      font-weight: 400;
+      padding: 2.5px 5.5px;
+      font-family: 'Pixelify Sans', 'Silkscreen', 'Press Start 2P', monospace;
+      font-size: 11.5px;
+      font-weight: 500;
       line-height: 1;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: #4df2c3;
-      background: #132220;
-      border: 1px solid #3c524f;
-      box-shadow: inset 0 0 0 1px rgba(7, 12, 14, 0.7);
+      letter-spacing: 0.02em;
+      text-transform: none;
+      font-synthesis: none;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      font-smooth: never;
+      color: #67d6ff;
+      background: #0b1826;
+      border: 1px solid #274463;
+      box-shadow: inset 0 0 0 1px rgba(7, 12, 18, 0.7);
       cursor: pointer;
       transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
 
     .tag-chip:hover {
       color: #ffffff;
-      border-color: #48b89f;
-      background: #182e2b;
+      border-color: #4fa9e8;
+      background: #12263b;
     }
 
     .tag-chip.is-active {
       color: #ffffff;
-      background: #17342f;
-      border-color: #48b89f;
-      box-shadow: inset 0 0 0 1px rgba(7, 12, 14, 0.55);
+      background: #14304a;
+      border-color: #4fa9e8;
+      box-shadow: inset 0 0 0 1px rgba(7, 12, 18, 0.55);
     }
 
     .tag-chip-static {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 2px 6px;
-      font-family: 'Silkscreen', 'Pixelify Sans', monospace;
-      font-size: 9px;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      padding: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      text-transform: none;
       color: #4df2c3;
-      background: #132220;
-      border: 1px solid #3c524f;
-      box-shadow: inset 0 0 0 1px rgba(7, 12, 14, 0.7);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: auto;
       cursor: default;
       user-select: none;
     }
 
     .post-log-card {
       display: block;
-      padding: 12px 14px;
-      background: rgba(5, 9, 11, 0.92);
-      border: 1px solid #243835;
+      padding: 9px 11px;
+      background: rgba(5, 9, 13, 0.92);
+      border: 1px solid #203954;
       transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
     }
 
     .post-log-card:hover {
-      border-color: #48b89f;
-      background: rgba(10, 19, 22, 0.96);
+      border-color: #4fa9e8;
+      background: rgba(10, 21, 34, 0.96);
     }
 
     .post-log-card.is-current {
@@ -168,23 +172,40 @@
       font-size: clamp(28px, 5.2vw, 46px);
       line-height: 1;
       letter-spacing: -0.02em;
-      color: #1c6b5d;
+      color: #1c4e78;
+      text-decoration: none;
       text-shadow:
-        -1px -1px 0 #7af7dc,
-         1px -1px 0 #7af7dc,
-        -1px  1px 0 #7af7dc,
-         1px  1px 0 #7af7dc,
-         0px -1px 0 #7af7dc,
-         0px  1px 0 #7af7dc,
-        -1px  0px 0 #7af7dc,
-         1px  0px 0 #7af7dc,
-        -3px -3px 0 #0a1f1b,
-         3px -3px 0 #0a1f1b,
-        -3px  3px 0 #0a1f1b,
-         3px  3px 0 #0a1f1b,
-         0px  4px 0 #061411,
-         0px  0px 18px rgba(122, 247, 220, 0.35);
+        -1px -1px 0 #8ad8ff,
+         1px -1px 0 #8ad8ff,
+        -1px  1px 0 #8ad8ff,
+         1px  1px 0 #8ad8ff,
+         0px -1px 0 #8ad8ff,
+         0px  1px 0 #8ad8ff,
+        -1px  0px 0 #8ad8ff,
+         1px  0px 0 #8ad8ff,
+        -3px -3px 0 #091828,
+         3px -3px 0 #091828,
+        -3px  3px 0 #091828,
+         3px  3px 0 #091828,
+         0px  4px 0 #050f1a,
+         0px  0px 14px rgba(138, 216, 255, 0.48),
+         0px  0px 30px rgba(79, 169, 232, 0.28);
       animation: crtTvFlicker 4.8s steps(1, end) infinite;
+    }
+
+    .alqix-top-banner::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 66%;
+      width: 270px;
+      height: 146px;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(121, 184, 255, 0.24) 0%, rgba(56, 132, 214, 0.12) 52%, rgba(77, 242, 195, 0.05) 70%, rgba(0, 0, 0, 0) 86%);
+      filter: blur(12px);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .alqix-top-banner::after {
@@ -206,20 +227,20 @@
       0%, 100% {
         opacity: 0.99;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-           0px -1px 0 #7af7dc,
-           0px  1px 0 #7af7dc,
-          -1px  0px 0 #7af7dc,
-           1px  0px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411,
-           0px  0px 18px rgba(122, 247, 220, 0.35);
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+           0px -1px 0 #8ad8ff,
+           0px  1px 0 #8ad8ff,
+          -1px  0px 0 #8ad8ff,
+           1px  0px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a,
+           0px  0px 18px rgba(138, 216, 255, 0.38);
       }
       14% {
         opacity: 0.94;
@@ -227,16 +248,16 @@
       15% {
         opacity: 0.82;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411,
-           0px  0px 14px rgba(122, 247, 220, 0.24);
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a,
+           0px  0px 14px rgba(138, 216, 255, 0.25);
       }
       16% {
         opacity: 1;
@@ -267,29 +288,29 @@
       0%, 100% {
         opacity: 0.98;
         text-shadow:
-          -1px -1px 0 #8af9e4,
-           1px -1px 0 #8af9e4,
-          -1px  1px 0 #8af9e4,
-           1px  1px 0 #8af9e4,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411,
-           0px  0px 14px rgba(138, 249, 228, 0.45);
+          -1px -1px 0 #a8e4ff,
+           1px -1px 0 #a8e4ff,
+          -1px  1px 0 #a8e4ff,
+           1px  1px 0 #a8e4ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a,
+           0px  0px 14px rgba(168, 228, 255, 0.48);
       }
       18% {
         opacity: 0.28;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       22% {
         opacity: 0.96;
@@ -297,15 +318,15 @@
       25% {
         opacity: 0.22;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       29% {
         opacity: 0.92;
@@ -313,15 +334,15 @@
       58% {
         opacity: 0.32;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       61% {
         opacity: 0.96;
@@ -329,15 +350,15 @@
       77% {
         opacity: 0.26;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       80% {
         opacity: 0.9;
@@ -371,7 +392,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-frame);
       box-shadow:
-        inset 0 0 0 1px rgba(77, 242, 195, 0.05),
+        inset 0 0 0 1px rgba(103, 214, 255, 0.06),
         0 4px 16px rgba(0, 0, 0, 0.75);
       position: relative;
     }
@@ -381,21 +402,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-bottom: 1px solid var(--border-frame);
-      background: linear-gradient(90deg, rgba(24, 52, 47, 0.52), rgba(7, 12, 14, 0.92));
+      background: linear-gradient(90deg, rgba(22, 49, 78, 0.56), rgba(7, 12, 18, 0.92));
     }
 
     .retro-bar-title {
       font-family: 'Press Start 2P', monospace;
-      font-size: 13px;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--mint);
+      color: #6fd3ff;
       letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       min-width: 0;
+      text-shadow: 0 1px 0 #050f1a;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      font-smooth: never;
     }
 
     .indie-link {
@@ -414,12 +439,12 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #050809;
-      border-left: 1px solid #1e2f2d;
+      background: #05080c;
+      border-left: 1px solid #1c314a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #23443f;
-      border: 1px solid #48b89f;
+      background: #1e3d5c;
+      border: 1px solid #4fa9e8;
     }
   </style>
 </head>
@@ -429,16 +454,16 @@
   <div class="relative z-10 mx-auto max-w-[820px] min-h-screen flex flex-col px-2 sm:px-3 pt-6 pb-8">
     <header class="mt-2 mb-4 text-center select-none">
       <a href="./" class="alqix-top-banner" title="Back to alqix' space">alq<span class="alqix-letter-i">i</span><span class="alqix-letter-x">x</span></a>
-      <div class="mt-2 font-silk text-[10px] text-[#738c86]">
+      <div class="mt-2 text-[14px] text-[#738c86] [text-shadow:0_0_10px_rgba(121,184,255,0.28)]" style="font-family: 'Pixelify Sans', monospace;">
         <span>宇宙</span> • <span>BLOG LOG</span>
       </div>
     </header>
 
-    <div class="mb-2.5 flex items-center justify-between gap-2 text-[14px]">
+    <div class="mb-2.5 flex items-center justify-between gap-2 text-[12.5px]">
       <div class="flex flex-wrap items-center gap-2">
         <a
           href="./#box-blog"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#070c0e] border border-[#2c413e] hover:border-[#48b89f] indie-link"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#070c0e] border border-[#274463] hover:border-[#4fa9e8] indie-link"
         >
           <span>&lt;--</span>
           <span>Back to alqix' space</span>
@@ -446,13 +471,13 @@
         <a
           id="reading-all-posts-btn"
           href="blog"
-          class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#070c0e] border border-[#2c413e] hover:border-[#48b89f] indie-link"
+          class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#070c0e] border border-[#274463] hover:border-[#4fa9e8] indie-link"
         >
           <span>All Posts</span>
         </a>
       </div>
       <div class="flex items-center gap-2 min-w-0">
-        <span id="post-file-badge" class="font-mono-tight text-[12px] text-[#738c86] truncate"></span>
+        <span id="post-file-badge" class="font-mono-tight text-[11px] text-[#7996b8] truncate"></span>
         <a
           id="post-rss-btn"
           href="https://alqix.com/rss.xml"
@@ -470,24 +495,24 @@
       </div>
     </div>
 
-    <main class="flex-1 flex flex-col gap-3 min-w-0">
+    <main class="flex-1 flex flex-col gap-2.5 min-w-0">
       <article id="post-article-box" class="retro-box hidden">
         <div class="retro-bar">
           <h1 id="post-bar-title" class="retro-bar-title truncate">
-            <svg class="w-5 h-5 text-[#ffd86b] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="w-8 h-8 text-[#ffd86b] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
-            <span id="post-heading-text" class="blog-mono-copy text-[15px] font-bold tracking-normal truncate">LOADING ENTRY...</span>
+            <span id="post-heading-text" class="blog-mono-copy text-[14px] font-bold tracking-normal truncate">LOADING ENTRY...</span>
           </h1>
-          <span id="post-date-badge" class="font-mono-tight text-[12px] text-[#ffd86b] shrink-0"></span>
+          <span id="post-date-badge" class="font-mono-tight text-[11px] text-[#ffd86b] shrink-0"></span>
         </div>
 
-        <div id="post-meta-strip" class="hidden px-3 sm:px-4 py-2.5 border-b border-[#1d2e2b] bg-[#05090b]/80 space-y-2">
-          <p id="post-summary-lead" class="hidden blog-mono-copy text-[13.5px] text-[#9bb5af] leading-relaxed"></p>
+        <div id="post-meta-strip" class="hidden px-3 sm:px-4 py-2 border-b border-[#1b3047] bg-[#05090d]/80 space-y-1.5">
+          <p id="post-summary-lead" class="hidden blog-mono-copy text-[12.5px] text-[#9bb7d6] leading-relaxed"></p>
           <div id="post-tags-row" class="hidden flex flex-wrap items-center gap-1.5"></div>
         </div>
 
-        <div id="post-body" class="blog-prose p-4 sm:p-6 space-y-4">
+        <div id="post-body" class="blog-prose p-3.5 sm:p-5 space-y-3.5">
           <p class="text-[#738c86]">Loading markdown post...</p>
         </div>
       </article>
@@ -495,33 +520,33 @@
       <section aria-label="Blog posts archive" class="retro-box">
         <div class="retro-bar">
           <h2 id="archive-heading-text" class="retro-bar-title">
-            <svg class="w-5 h-5 text-[#ffd86b] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <svg class="w-8 h-8 text-[#ffd86b] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
             <span>BLOG ARCHIVE</span>
           </h2>
-          <span id="archive-count-badge" class="font-mono-tight text-[11.5px] text-[#738c86] shrink-0"></span>
+          <span id="archive-count-badge" class="font-mono-tight text-[11px] text-[#7996b8] shrink-0"></span>
         </div>
 
         <!-- Tag Filter Bar -->
-        <div id="tag-filter-bar" class="hidden px-3 py-2.5 border-b border-[#243835] bg-[#05090b]/90">
+        <div id="tag-filter-bar" class="hidden px-2.5 py-2 border-b border-[#203954] bg-[#05090d]/90">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="font-mono-tight text-[13.5px] text-[#738c86] select-none">Tags:</span>
+            <span class="font-mono-tight text-[12.5px] text-[#7996b8] select-none">Tags:</span>
             <div id="tag-filter-chips" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
         </div>
 
-        <div id="posts-list-container" class="p-3 sm:p-3.5 space-y-2.5">
-          <div class="text-[#738c86] text-[14px]">Loading entries from alqix/blog...</div>
+        <div id="posts-list-container" class="p-2.5 sm:p-3 space-y-2">
+          <div class="text-[#7996b8] text-[12.5px]">Loading entries from alqix/blog...</div>
         </div>
       </section>
     </main>
 
-    <footer class="mt-auto pt-5 text-center text-[13px] leading-tight text-[#6d8781]">
+    <footer class="mt-auto pt-4 text-center text-[13px] leading-tight text-[#7996b8]">
       <div>(c) 2026 alqix. All Rights Reserved.</div>
       <div>
         <a href="mailto:me@alqix.com" class="indie-link">
-          me<span class="font-mono-tight text-[13.5px] text-[#7ae7cf]">@</span>alqix.com
+          me<span class="font-mono-tight text-[13.5px] text-[#79b8ff]">@</span>alqix.com
         </a>
       </div>
     </footer>
@@ -716,7 +741,7 @@
     function renderInlineMarkdown(text) {
       let out = esc(text);
       out = out.replace(/`([^`]+)`/g, (_, code) =>
-        `<code class="px-1 bg-[#05080a] border border-[#2c413e] text-[#4df2c3] font-mono-tight text-[13.5px]">${code}</code>`
+        `<code class="px-1 bg-[#05080a] border border-[#2c413e] text-[#4df2c3] font-mono-tight text-[13px]">${code}</code>`
       );
       out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-[#e2f2ee] font-bold">$1</strong>');
       out = out.replace(/\*([^*]+)\*/g, '<em class="text-[#b8d4cd] italic">$1</em>');
@@ -751,7 +776,7 @@
             codeLines = [];
           } else {
             htmlParts.push(
-              `<pre class="p-2.5 bg-[#05080a] border border-[#2c413e] overflow-x-auto font-mono-tight text-[13px] text-[#c4d6d1] leading-[1.3]"><code>${esc(codeLines.join('\n'))}</code></pre>`
+              `<pre class="p-2.5 bg-[#05080a] border border-[#2c413e] overflow-x-auto font-mono-tight text-[12.5px] text-[#c4d6d1] leading-[1.3]"><code>${esc(codeLines.join('\n'))}</code></pre>`
             );
             inCodeBlock = false;
           }
@@ -777,10 +802,10 @@
 
         if (h1) {
           flushList();
-          htmlParts.push(`<div class="font-silk text-[13px] text-[#4df2c3] pt-1.5">${renderInlineMarkdown(h1[1])}</div>`);
+          htmlParts.push(`<div class="font-silk text-[12.5px] text-[#4df2c3] pt-1.5">${renderInlineMarkdown(h1[1])}</div>`);
         } else if (h2) {
           flushList();
-          htmlParts.push(`<div class="font-silk text-[11.5px] text-[#57e5ca] pt-1.5">${renderInlineMarkdown(h2[1])}</div>`);
+          htmlParts.push(`<div class="font-silk text-[11px] text-[#57e5ca] pt-1.5">${renderInlineMarkdown(h2[1])}</div>`);
         } else if (h3) {
           flushList();
           htmlParts.push(`<div class="font-bold text-[#ffd86b] pt-1">${renderInlineMarkdown(h3[1])}</div>`);
@@ -804,7 +829,7 @@
       flushList();
       if (inCodeBlock) {
         htmlParts.push(
-          `<pre class="p-2.5 bg-[#05080a] border border-[#2c413e] overflow-x-auto font-mono-tight text-[13px] text-[#c4d6d1]"><code>${esc(codeLines.join('\n'))}</code></pre>`
+          `<pre class="p-2.5 bg-[#05080a] border border-[#2c413e] overflow-x-auto font-mono-tight text-[12.5px] text-[#c4d6d1]"><code>${esc(codeLines.join('\n'))}</code></pre>`
         );
       }
 
@@ -951,7 +976,7 @@
       if (!allArchivePosts.length) {
         if (countBadge) countBadge.textContent = '0 entries';
         if (filterBar) filterBar.classList.add('hidden');
-        listContainer.innerHTML = `<div class="text-[#738c86] text-[14px]">No entries found in ${esc(repoLabel)}.</div>`;
+        listContainer.innerHTML = `<div class="text-[#7996b8] text-[12.5px]">No entries found in ${esc(repoLabel)}.</div>`;
         return;
       }
 
@@ -978,7 +1003,7 @@
               onclick="clearAllTagFilters()"
               class="tag-chip ${isAllActive ? 'is-active' : ''}"
             >
-              <span>ALL</span>
+              <span>all</span>
             </button>
           `;
           const tagChipsHtml = sortedTags
@@ -992,7 +1017,7 @@
                   onclick="toggleTagFilter('${esc(tag)}')"
                   class="tag-chip ${isActive}"
                 >
-                  <span>#${esc(tag.toLocaleUpperCase('tr-TR'))}</span>
+                  <span>#${esc(tag)}</span>
                 </button>
               `;
             })
@@ -1021,12 +1046,12 @@
       if (!filteredPosts.length) {
         const matchedLabels = selectedTagsList.map(t => `#${esc(t)}`).join(' + ');
         listContainer.innerHTML = `
-          <div class="p-3 border border-[#2c413e] bg-[#05080a] text-[14px] text-[#9bb5af] flex flex-wrap items-center justify-between gap-2">
-            <span>No posts matched <span class="text-[#4df2c3] font-mono-tight">${matchedLabels}</span>.</span>
+          <div class="p-2.5 border border-[#274463] bg-[#05080c] text-[12.5px] text-[#9bb7d6] flex flex-wrap items-center justify-between gap-2">
+            <span>No posts matched <span class="text-[#67d6ff] font-mono-tight">${matchedLabels}</span>.</span>
             <button
               type="button"
               onclick="clearAllTagFilters()"
-              class="font-silk text-[9.5px] px-2 py-1 border border-[#48b89f] text-[#4df2c3] hover:bg-[#4df2c3]/15 cursor-pointer"
+              class="font-silk text-[9.5px] px-2 py-1 border border-[#4fa9e8] text-[#67d6ff] hover:bg-[#67d6ff]/15 cursor-pointer"
             >
               [RESET FILTER]
             </button>
@@ -1045,7 +1070,7 @@
           const isCurrent = currentOpenFile && post.file === currentOpenFile;
           const tagsHtml = post.tags && post.tags.length
             ? `
-              <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
+              <div class="mt-2 flex flex-wrap items-center gap-1.5">
                 ${post.tags
                   .map(t => {
                     const isActive = activeTagFilters.has(t) ? 'is-active' : '';
@@ -1057,7 +1082,7 @@
                         onclick="event.stopPropagation(); toggleTagFilter('${esc(t)}')"
                         class="tag-chip ${isActive}"
                       >
-                        #${esc(t.toLocaleUpperCase('tr-TR'))}
+                        #${esc(t)}
                       </button>
                     `;
                   })
@@ -1069,7 +1094,7 @@
           return `
             <div class="post-log-card ${isCurrent ? 'is-current' : ''}">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <a href="${esc(href)}" class="blog-mono-copy indie-link font-bold text-[15px] leading-snug">
+                <a href="${esc(href)}" class="blog-mono-copy indie-link font-bold text-[13.5px] leading-snug">
                   &gt; ${esc(post.title)}
                 </a>
                 <div class="flex items-center gap-2 shrink-0 font-mono-tight text-[11.5px]">
@@ -1077,7 +1102,7 @@
                   ${post.date ? `<span class="text-[#ffd86b]">${esc(post.date)}</span>` : ''}
                 </div>
               </div>
-              ${post.summary ? `<p class="blog-mono-copy mt-1.5 text-[13px] text-[#9bb5af] leading-relaxed">${esc(post.summary)}</p>` : ''}
+              ${post.summary ? `<p class="blog-mono-copy mt-1 text-[12.5px] text-[#9bb7d6] leading-[1.35]">${esc(post.summary)}</p>` : ''}
               ${tagsHtml}
             </div>
           `;
@@ -1146,7 +1171,7 @@
           }
           if (tagsRowEl && hasTags) {
             tagsRowEl.innerHTML = cachedPost.tags
-              .map(t => `<span class="tag-chip-static">#${esc(t.toLocaleUpperCase('tr-TR'))}</span>`)
+              .map(t => `<span class="tag-chip-static">#${esc(t)}</span>`)
               .join('');
             tagsRowEl.classList.remove('hidden');
           }

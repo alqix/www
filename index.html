@@ -14,12 +14,12 @@
       --bg-night: #040708;
       --bg-panel: rgba(6, 10, 12, 0.92);
       --bg-panel-solid: #070c0e;
-      --border-frame: #2c413e;
-      --border-bright: #48b89f;
+      --border-frame: #274463;
+      --border-bright: #4fa9e8;
       --mint: #4df2c3;
-      --cyan: #57e5ca;
+      --cyan: #67d6ff;
       --text-primary: #c4d6d1;
-      --text-dim: #738c86;
+      --text-dim: #7996b8;
       --moon-amber: #ffd86b;
       --status-ok: #43e87c;
       --pink-accent: #ff77b7;
@@ -93,23 +93,39 @@
       font-size: clamp(28px, 5.2vw, 46px);
       line-height: 1;
       letter-spacing: -0.02em;
-      color: #1c6b5d;
+      color: #1c4e78;
       text-shadow:
-        -1px -1px 0 #7af7dc,
-         1px -1px 0 #7af7dc,
-        -1px  1px 0 #7af7dc,
-         1px  1px 0 #7af7dc,
-         0px -1px 0 #7af7dc,
-         0px  1px 0 #7af7dc,
-        -1px  0px 0 #7af7dc,
-         1px  0px 0 #7af7dc,
-        -3px -3px 0 #0a1f1b,
-         3px -3px 0 #0a1f1b,
-        -3px  3px 0 #0a1f1b,
-         3px  3px 0 #0a1f1b,
-         0px  4px 0 #061411,
-         0px  0px 18px rgba(122, 247, 220, 0.35);
+        -1px -1px 0 #8ad8ff,
+         1px -1px 0 #8ad8ff,
+        -1px  1px 0 #8ad8ff,
+         1px  1px 0 #8ad8ff,
+         0px -1px 0 #8ad8ff,
+         0px  1px 0 #8ad8ff,
+        -1px  0px 0 #8ad8ff,
+         1px  0px 0 #8ad8ff,
+        -3px -3px 0 #091828,
+         3px -3px 0 #091828,
+        -3px  3px 0 #091828,
+         3px  3px 0 #091828,
+         0px  4px 0 #050f1a,
+         0px  0px 14px rgba(138, 216, 255, 0.48),
+         0px  0px 30px rgba(79, 169, 232, 0.28);
       animation: crtTvFlicker 4.8s steps(1, end) infinite;
+    }
+
+    .alqix-top-banner::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 66%;
+      width: 270px;
+      height: 146px;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(121, 184, 255, 0.24) 0%, rgba(56, 132, 214, 0.12) 52%, rgba(77, 242, 195, 0.05) 70%, rgba(0, 0, 0, 0) 86%);
+      filter: blur(12px);
+      pointer-events: none;
+      z-index: -1;
     }
 
     .alqix-top-banner::after {
@@ -131,20 +147,20 @@
       0%, 100% {
         opacity: 0.99;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-           0px -1px 0 #7af7dc,
-           0px  1px 0 #7af7dc,
-          -1px  0px 0 #7af7dc,
-           1px  0px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411,
-           0px  0px 18px rgba(122, 247, 220, 0.35);
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+           0px -1px 0 #8ad8ff,
+           0px  1px 0 #8ad8ff,
+          -1px  0px 0 #8ad8ff,
+           1px  0px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a,
+           0px  0px 18px rgba(138, 216, 255, 0.38);
       }
       14% {
         opacity: 0.94;
@@ -152,16 +168,16 @@
       15% {
         opacity: 0.82;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411,
-           0px  0px 14px rgba(122, 247, 220, 0.24);
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a,
+           0px  0px 14px rgba(138, 216, 255, 0.25);
       }
       16% {
         opacity: 1;
@@ -192,29 +208,29 @@
       0%, 100% {
         opacity: 0.98;
         text-shadow:
-          -1px -1px 0 #8af9e4,
-           1px -1px 0 #8af9e4,
-          -1px  1px 0 #8af9e4,
-           1px  1px 0 #8af9e4,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411,
-           0px  0px 14px rgba(138, 249, 228, 0.45);
+          -1px -1px 0 #a8e4ff,
+           1px -1px 0 #a8e4ff,
+          -1px  1px 0 #a8e4ff,
+           1px  1px 0 #a8e4ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a,
+           0px  0px 14px rgba(168, 228, 255, 0.48);
       }
       18% {
         opacity: 0.28;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       22% {
         opacity: 0.96;
@@ -222,15 +238,15 @@
       25% {
         opacity: 0.22;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       29% {
         opacity: 0.92;
@@ -238,15 +254,15 @@
       58% {
         opacity: 0.32;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       61% {
         opacity: 0.96;
@@ -254,15 +270,15 @@
       77% {
         opacity: 0.26;
         text-shadow:
-          -1px -1px 0 #7af7dc,
-           1px -1px 0 #7af7dc,
-          -1px  1px 0 #7af7dc,
-           1px  1px 0 #7af7dc,
-          -3px -3px 0 #0a1f1b,
-           3px -3px 0 #0a1f1b,
-          -3px  3px 0 #0a1f1b,
-           3px  3px 0 #0a1f1b,
-           0px  4px 0 #061411;
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a;
       }
       80% {
         opacity: 0.9;
@@ -284,10 +300,143 @@
       transform-origin: center;
     }
 
+    /* Clicking the top title turns off the neon sign & dims the room lights */
+    .alqix-top-banner {
+      cursor: pointer;
+      transition: color 0.55s ease, text-shadow 0.55s ease, opacity 0.55s ease;
+    }
+
+    .alqix-top-banner::before {
+      transition: opacity 0.65s ease;
+    }
+
+    .alqix-letter-i {
+      transition: opacity 0.5s ease, text-shadow 0.5s ease;
+    }
+
+    body {
+      transition: background-color 0.6s ease;
+    }
+
+    #rain-canvas {
+      transition: opacity 0.6s ease;
+    }
+
+    #header-subline {
+      transition: color 0.55s ease, text-shadow 0.55s ease;
+    }
+
+    .retro-box,
+    .retro-box-active,
+    .sys-status-box {
+      transition: filter 0.6s ease;
+    }
+
+    body.lights-turning-on .alqix-top-banner {
+      animation: neonSignWarmUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes neonSignWarmUp {
+      0% {
+        opacity: 0.78;
+        color: #162430;
+        text-shadow:
+          -1px -1px 0 #263d52,
+           1px -1px 0 #263d52,
+          -1px  1px 0 #263d52,
+           1px  1px 0 #263d52,
+           0px  3px 0 #04080d;
+      }
+      35% {
+        opacity: 0.92;
+        color: #1a3b5c;
+        text-shadow:
+          -1px -1px 0 #66b8e6,
+           1px -1px 0 #66b8e6,
+          -1px  1px 0 #66b8e6,
+           1px  1px 0 #66b8e6,
+           0px  4px 0 #050f1a,
+           0px  0px 10px rgba(138, 216, 255, 0.28);
+      }
+      52% {
+        opacity: 0.85;
+      }
+      72% {
+        opacity: 0.98;
+      }
+      100% {
+        opacity: 0.99;
+        color: #1c4e78;
+        text-shadow:
+          -1px -1px 0 #8ad8ff,
+           1px -1px 0 #8ad8ff,
+          -1px  1px 0 #8ad8ff,
+           1px  1px 0 #8ad8ff,
+           0px -1px 0 #8ad8ff,
+           0px  1px 0 #8ad8ff,
+          -1px  0px 0 #8ad8ff,
+           1px  0px 0 #8ad8ff,
+          -3px -3px 0 #091828,
+           3px -3px 0 #091828,
+          -3px  3px 0 #091828,
+           3px  3px 0 #091828,
+           0px  4px 0 #050f1a,
+           0px  0px 14px rgba(138, 216, 255, 0.48),
+           0px  0px 30px rgba(79, 169, 232, 0.28);
+      }
+    }
+
+    body.lights-off {
+      background-color: #020304;
+    }
+
+    body.lights-off #rain-canvas {
+      opacity: 0.45;
+    }
+
+    body.lights-off .alqix-top-banner {
+      color: #162430;
+      text-shadow:
+        -1px -1px 0 #263d52,
+         1px -1px 0 #263d52,
+        -1px  1px 0 #263d52,
+         1px  1px 0 #263d52,
+         0px  3px 0 #04080d;
+      animation: none;
+      opacity: 0.78;
+    }
+
+    body.lights-off .alqix-top-banner::before {
+      opacity: 0;
+    }
+
+    body.lights-off .alqix-letter-i {
+      animation: none;
+      opacity: 0.72;
+      text-shadow:
+        -1px -1px 0 #263d52,
+         1px -1px 0 #263d52,
+        -1px  1px 0 #263d52,
+         1px  1px 0 #263d52,
+         0px  3px 0 #04080d;
+    }
+
+    body.lights-off #header-subline {
+      color: #3f5250;
+      text-shadow: none;
+    }
+
+    body.lights-off .retro-box,
+    body.lights-off .retro-box-active,
+    body.lights-off .sys-status-box {
+      filter: brightness(0.68) contrast(1.04);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .alqix-top-banner,
       .alqix-top-banner::after,
-      .alqix-letter-i {
+      .alqix-letter-i,
+      body.lights-turning-on .alqix-top-banner {
         animation: none;
       }
     }
@@ -297,7 +446,7 @@
       background: var(--bg-panel);
       border: 1px solid var(--border-frame);
       box-shadow:
-        inset 0 0 0 1px rgba(77, 242, 195, 0.05),
+        inset 0 0 0 1px rgba(103, 214, 255, 0.06),
         0 4px 16px rgba(0, 0, 0, 0.75);
       position: relative;
     }
@@ -306,7 +455,7 @@
       background: var(--bg-panel-solid);
       border: 1px solid var(--border-bright);
       box-shadow:
-        inset 0 0 0 1px rgba(77, 242, 195, 0.12),
+        inset 0 0 0 1px rgba(103, 214, 255, 0.14),
         0 4px 16px rgba(0, 0, 0, 0.85);
       position: relative;
     }
@@ -317,18 +466,22 @@
       justify-content: space-between;
       padding: 3px 7px;
       border-bottom: 1px solid var(--border-frame);
-      background: linear-gradient(90deg, rgba(24, 52, 47, 0.52), rgba(7, 12, 14, 0.92));
+      background: linear-gradient(90deg, rgba(22, 49, 78, 0.56), rgba(7, 12, 18, 0.92));
     }
 
     .retro-bar-title {
       font-family: 'Press Start 2P', monospace;
       font-size: 17px;
       font-weight: 700;
-      color: var(--mint);
+      color: #6fd3ff;
       letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      text-shadow: 0 1px 0 #050f1a;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      font-smooth: never;
     }
 
     .indie-link {
@@ -349,17 +502,44 @@
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
       letter-spacing: 0.08em;
-      color: #a4bdb7;
-      background: #05080a;
+      color: #a9c5e3;
+      background: #05080c;
       border: 1px solid var(--border-frame);
       padding: 6px 2px;
       user-select: none;
     }
 
+    /* Compact card layout inside PROJECTS */
+    .project-card {
+      background: linear-gradient(180deg, rgba(8, 16, 26, 0.86), rgba(5, 10, 16, 0.92));
+      border: 1px solid #203954;
+      padding: 4.5px 6.5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5px;
+      transition: border-color 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
+    }
+
+    .project-card:hover {
+      border-color: #67d6ff;
+      background: linear-gradient(180deg, rgba(12, 25, 40, 0.94), rgba(7, 14, 22, 0.96));
+      transform: translateY(-1px);
+    }
+
+    .project-lang-dot {
+      width: 5px;
+      height: 5px;
+      background: #4df2c3;
+      box-shadow: 0 0 4px rgba(77, 242, 195, 0.55);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
     /* Systems status terminal box + overlapping pink 宇宙 text */
     .sys-status-box {
-      background: rgba(4, 7, 8, 0.94);
-      border: 1px solid #2d3c39;
+      background: rgba(4, 7, 11, 0.94);
+      border: 1px solid #294666;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
       position: relative;
       overflow: visible;
@@ -462,9 +642,9 @@
       font-size: 38px;
       line-height: 0.92;
       letter-spacing: 0.04em;
-      color: #d678bd;
+      color: var(--pink-accent);
       text-shadow:
-        0 0 12px rgba(214, 120, 189, 0.45),
+        0 0 12px rgba(255, 119, 183, 0.45),
         0 2px 6px rgba(0, 0, 0, 0.9);
       background-image: repeating-linear-gradient(
         to bottom,
@@ -513,7 +693,7 @@
 
     .stars-row:hover,
     .stars-row.active {
-      background: rgba(87, 229, 202, 0.14);
+      background: rgba(103, 214, 255, 0.16);
       color: #ffffff;
     }
 
@@ -527,11 +707,11 @@
       line-height: 1.25;
       letter-spacing: 0.04em;
       color: #ffd86b;
-      background: #091514;
-      border: 1px solid #48b89f;
+      background: #08131f;
+      border: 1px solid #4fa9e8;
       padding: 7px 10px;
       text-shadow: 0 0 10px rgba(255, 216, 107, 0.45);
-      box-shadow: inset 0 0 0 1px rgba(77, 242, 195, 0.14), 0 0 12px rgba(77, 242, 195, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(103, 214, 255, 0.16), 0 0 12px rgba(103, 214, 255, 0.18);
       animation: pixelComingSoonBounce 1.05s steps(4, end) infinite;
       user-select: none;
     }
@@ -586,12 +766,12 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #050809;
-      border-left: 1px solid #1e2f2d;
+      background: #05080c;
+      border-left: 1px solid #1c314a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #23443f;
-      border: 1px solid #48b89f;
+      background: #1e3d5c;
+      border: 1px solid #4fa9e8;
     }
   </style>
 </head>
@@ -603,8 +783,8 @@
   <div class="relative z-10 mx-auto max-w-[820px] min-h-screen flex flex-col px-2 sm:px-3 pt-6 pb-8">
     <!-- Top chunky pixel header: alqix -->
     <header class="mt-2 mb-4 text-center select-none">
-      <h1 class="alqix-top-banner">alq<span class="alqix-letter-i">i</span><span class="alqix-letter-x">x</span></h1>
-      <div class="mt-2 text-[14px] text-[#738c86]" style="font-family: 'Pixelify Sans', monospace;">
+      <h1 id="alqix-title-toggle" class="alqix-top-banner" role="button" tabindex="0" title="Click to toggle lights" aria-pressed="false">alq<span class="alqix-letter-i">i</span><span class="alqix-letter-x">x</span></h1>
+      <div id="header-subline" class="mt-2 text-[14px] text-[#738c86] [text-shadow:0_0_10px_rgba(121,184,255,0.28)]" style="font-family: 'Pixelify Sans', monospace;">
         <span>宇宙</span> • <span>HOMEPAGE</span>
       </div>
     </header>
@@ -634,9 +814,9 @@
                 I'm a developer who codes random tools, self-hosts Linux services, and learns guitar. You can find more about me on <a href="about" class="indie-link">about</a> page
               </p>
 
-              <div class="text-[#d6e9e4] font-semibold mb-1">Some quick facts:</div>
-              <ul class="list-disc pl-4 space-y-1 text-[#c2d6d1]">
-                <li>I'm <span class="text-[#4df2c3]">alqix</span>, building and hosting projects on <span class="text-[#57e5ca]">alqix.com</span>.</li>
+              <div class="text-[#d4e8ff] font-semibold mb-1">Some quick facts:</div>
+              <ul class="list-disc pl-4 space-y-1 text-[#c4d6d1]">
+                <li>I'm <span class="text-[#72d6ff]">alqix</span>, building and hosting projects on <span class="text-[#67d6ff]">alqix.com</span>.</li>
                 <li>I enjoy listening to Guns N' Roses, cycling, and quiet night rain.</li>
                 <li>I like experimenting with UI layouts, Linux, and lightweight utilities.</li>
                 <li>I spend time tinkering on my machine, listening music, chatting on <a href="https://t.me/alqixir" target="_blank" rel="noreferrer noopener" class="indie-link">Telegram</a>, or testing scripts.</li>
@@ -680,17 +860,9 @@
         <div
           class="retro-box overflow-hidden hover:brightness-105"
         >
-          <div class="h-12 sm:h-14 px-3 flex items-center justify-between gap-2 bg-gradient-to-r from-[#0a1d19] via-[#0e2924] to-[#171226] text-[#c4d6d1] border-b border-[#2c413e]">
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="font-silk text-xs sm:text-sm font-bold bg-[#050a0c] text-[#4df2c3] px-2 py-0.5 border border-[#48b89f] shrink-0">
-                SimpleWeb
-              </span>
-              <span class="font-vt text-[13.5px] sm:text-[15px] leading-[1.08] text-[#d6ece6] truncate">
-                just <span class="text-[#4df2c3] font-bold">HTML/CSS/JS</span> only • no bloat • no trackers • blah blah blah~
-              </span>
-            </div>
-            <span class="hidden sm:inline-block font-silk text-[9px] bg-[#050a0c] text-[#ffd86b] px-1.5 py-0.5 border border-[#7a6328] shrink-0">
-              ZERO BLOAT
+          <div class="h-12 sm:h-14 px-3 flex items-center justify-between gap-2 bg-gradient-to-r from-[#091a2e] via-[#0d2742] to-[#131936] text-[#c4d7eb] border-b border-[#274463]">
+            <span class="text-[16px] leading-[1.12] text-[#d6e8fc] truncate" style="font-family: 'Pixelify Sans', monospace; -webkit-font-smoothing: none; -moz-osx-font-smoothing: grayscale; font-smooth: never;">
+              just <span class="text-[#6fd3ff] font-bold">HTML/CSS/JS</span> only • no bloat • no trackers • blah blah blah~
             </span>
           </div>
         </div>
@@ -704,15 +876,23 @@
               </svg>
               PROJECTS
             </h2>
+            <a
+              href="https://github.com/alqix"
+              target="_blank"
+              rel="noreferrer noopener"
+              class="font-mono-tight text-[11px] text-[#7996b8] hover:text-[#67d6ff]"
+            >
+              github.com/alqix -&gt;
+            </a>
           </div>
 
           <div class="p-2 flex gap-2 items-stretch">
-            <div class="shrink-0 pt-0.5">
+            <div class="shrink-0 pt-0.5 flex items-start">
               <div class="meow-vertical-tag">☾ MEOW</div>
             </div>
 
-            <div class="flex-1 min-w-0 space-y-1.5">
-              <div id="projects-main" class="space-y-1.5">
+            <div class="flex-1 min-w-0">
+              <div id="projects-main" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 <!-- Populated dynamically from GitHub profile (alqix) -->
               </div>
             </div>
@@ -723,7 +903,7 @@
         <section id="box-sys-status" class="sys-status-box font-mono-tight">
           <div class="sys-hotel-kanji" aria-hidden="true">宇宙</div>
 
-          <div class="px-3 pt-2.5 pb-1 text-[14px] leading-tight text-[#d2deda]">
+          <div class="px-3 pt-2.5 pb-1 text-[14px] leading-tight text-[#cfe2f7]">
             Systems status: <span id="sys-summary-badge" class="sys-ok-glow">CHK</span>
           </div>
 
@@ -792,9 +972,9 @@
 
         <!-- 3. LAST SONG / CURRENT SONG -->
         <div class="retro-box">
-          <div class="px-2 py-1 border-b border-[#1d2d2b] flex items-center justify-between text-[13.5px]">
-            <span class="text-[#b6ccc6] inline-flex items-center gap-1">
-              <span class="text-[#4df2c3] leading-none" aria-hidden="true">♪</span>
+          <div class="px-2 py-1 border-b border-[#1b3047] flex items-center justify-between text-[13.5px]">
+            <span class="text-[#b6cce6] inline-flex items-center gap-1">
+              <span class="text-[#67d6ff] leading-none" aria-hidden="true">♪</span>
               Last song:
             </span>
             <a
@@ -813,17 +993,19 @@
           <div class="p-2 flex items-center gap-2.5">
             <div
               id="song-thumb"
-              class="w-14 h-14 shrink-0 border border-[#2c413e] bg-[#141c1f] flex items-center justify-center font-silk text-base text-[#c4d6d1]"
+              class="w-20 h-20 shrink-0 border border-[#274463] bg-[#101c29] flex items-center justify-center font-silk text-lg text-[#c4d7eb]"
             >
               ♪
             </div>
-            <div class="min-w-0 flex-1 leading-[1.35] space-y-0.5">
-              <div id="song-name" class="text-[13px] font-bold text-[#e2f2ee] truncate">
-                No track loaded
-              </div>
-              <div id="song-sub" class="text-[11.5px] text-[#738c86] truncate">
+            <div class="min-w-0 flex-1 leading-[1.35] space-y-0.5 text-left">
+              <div id="song-sub" class="text-[11px] font-semibold text-[#7996b8] truncate">
                 Awaiting live track data
               </div>
+              <div id="song-name" class="text-[13px] font-bold text-[#e2f0ff] truncate">
+                No track loaded
+              </div>
+              <div id="song-artist" class="text-[12px] text-[#9ec4ea] truncate"></div>
+              <div id="song-meta" class="text-[10.5px] text-[#5e7b9c] truncate hidden"></div>
             </div>
           </div>
         </div>
@@ -834,7 +1016,7 @@
             <div class="flex-1 flex items-center justify-center py-1">
               <span class="coming-soon-bounce">COMING SOON</span>
             </div>
-            <div class="shrink-0 text-[12px] text-[#738c86] leading-none text-right">
+            <div class="shrink-0 text-[12px] text-[#7996b8] leading-none text-right">
               &lt;-- cool<br />sites
             </div>
           </div>
@@ -848,7 +1030,7 @@
             rel="noreferrer noopener"
             aria-label="Open @alqixir on Twitter"
             title="@alqixir on Twitter"
-            class="absolute top-1.5 right-2 text-[#1d9bf0] hover:text-[#57e5ca] transition-colors"
+            class="absolute top-1.5 right-2 text-[#1d9bf0] hover:text-[#67d6ff] transition-colors"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 12 7.5v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
@@ -856,7 +1038,7 @@
           </a>
 
           <div class="flex items-center justify-between text-[13.5px] mb-1 pr-4">
-            <span class="text-[#b6ccc6] inline-flex items-center gap-1">
+            <span class="text-[#b6cce6] inline-flex items-center gap-1">
               Current status:
             </span>
           </div>
@@ -874,7 +1056,7 @@
                 src="https://unavatar.io/twitter/alqixir"
                 alt="@alqixir profile picture"
                 onerror="this.onerror=null;this.src='https://placehold.co/64x64/0b1b1f/4df2c3?text=alqixir';"
-                class="w-8 h-8 border border-[#48b89f] bg-[#0b1b1f] object-cover hover:brightness-110"
+                class="w-8 h-8 border border-[#4fa9e8] bg-[#0a1826] object-cover hover:brightness-110"
               />
             </a>
             <div class="min-w-0 flex-1 text-[14px] leading-[1.3]">
@@ -883,9 +1065,9 @@
                   href="https://twitter.com/alqixir"
                   target="_blank"
                   rel="noreferrer noopener"
-                  class="inline-flex items-center gap-1 text-[#4df2c3] font-bold hover:underline"
+                  class="inline-flex items-center gap-1 text-[#4df2c3] font-bold hover:text-[#9efbe0] hover:underline"
                 >
-                  <span><span class="font-mono-tight text-[15px] text-[#57e5ca] mr-0.5">@</span>alqixir</span>
+                  <span><span class="font-mono-tight text-[15px] mr-0.5">@</span>alqixir</span>
                   <svg
                     class="w-4 h-4 text-[#1d9bf0] shrink-0 translate-y-[1.5px]"
                     viewBox="0 0 24 24"
@@ -896,7 +1078,7 @@
                     <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.21 6.77z" />
                   </svg>
                 </a>
-                <span id="st-age" class="text-[12.5px] text-[#738c86]">• ...</span>
+                <span id="st-age" class="text-[12.5px] text-[#7996b8]">• ...</span>
               </div>
               <a
                 id="st-text"
@@ -914,8 +1096,8 @@
 
         <!-- 6. MOON TELEMETRY + ALQIX HOTEL CARD + HREF SNIPPET -->
         <div class="retro-box p-2 space-y-2">
-          <div class="border-b border-[#1c2c2a] pb-1.5 text-[13.5px] leading-[1.16]">
-            <div class="flex items-center justify-between text-[#738c86] mb-1">
+          <div class="border-b border-[#1b3047] pb-1.5 text-[13.5px] leading-[1.16]">
+            <div class="flex items-center justify-between text-[#7996b8] mb-1">
               <span>+</span>
               <canvas
                 id="moon-phase-canvas"
@@ -926,18 +1108,21 @@
               ></canvas>
               <span>?</span>
             </div>
-            <div><span class="text-[#8cb5ab]">Phase:</span> <span id="moon-phase-label" class="text-[#ffd86b]">Waning Gibbous</span></div>
-            <div><span class="text-[#8cb5ab]">Azimuth:</span> <span id="moon-azimuth-label" class="text-[#c4d6d1]">118° 11'</span></div>
-            <div><span class="text-[#8cb5ab]">Altitude:</span> <span id="moon-altitude-label" class="text-[#c4d6d1]">49° 35'</span></div>
-            <div><span class="text-[#8cb5ab]">Time:</span> <span id="clock-readout" class="text-[#4df2c3]">03:37:00</span></div>
+            <div><span class="text-[#8cb2d9]">Phase:</span> <span id="moon-phase-label" class="text-[#ffd86b]">Waning Gibbous</span></div>
+            <div><span class="text-[#8cb2d9]">Azimuth:</span> <span id="moon-azimuth-label" class="text-[#c4d7eb]">118° 11'</span></div>
+            <div><span class="text-[#8cb2d9]">Altitude:</span> <span id="moon-altitude-label" class="text-[#c4d7eb]">49° 35'</span></div>
+            <div><span class="text-[#8cb2d9]">Time:</span> <span id="clock-readout" class="text-[#67d6ff]">03:37:00</span> <span id="timezone-offset-label" class="text-[11.5px] text-[#7996b8]">UTC+3</span></div>
+            <div id="sky-vibe-note" class="pt-1 mt-1 border-t border-[#1b3047]/80 text-[11.5px] leading-[1.25] text-[#9ec4ea] italic">
+              Sky: quiet pixel snow &amp; night watch
+            </div>
           </div>
 
-          <div class="border border-[#2c413e] bg-[#0a1317] p-1.5 text-center leading-tight">
-            <div class="font-silk text-[11px] text-[#4df2c3]">ALQIX</div>
+          <div class="border border-[#274463] bg-[#0a1522] p-1.5 text-center leading-tight">
+            <div class="font-silk text-[11px] text-[#6fd3ff]">ALQIX</div>
             <div class="font-silk text-[9px] text-[#ff77b7]">宇宙</div>
           </div>
 
-          <div class="border border-[#2c413e] bg-[#05080a] px-1.5 py-1 text-center text-[13.5px] text-[#57e5ca]">
+          <div class="border border-[#274463] bg-[#05080c] px-1.5 py-1 text-center text-[13.5px] text-[#67d6ff]">
             &lt;-- explore alqix.com --&gt;
           </div>
         </div>
@@ -946,25 +1131,25 @@
         <div class="retro-box p-1.5 font-mono-tight text-[10.5px] leading-[1.25] space-y-0.5 select-none">
           <div class="opacity-45 grayscale space-y-0.5">
             <div class="flex items-center justify-between">
-              <span class="text-[#8cb5ab]">Visits:</span>
-              <span class="font-silk text-[10px] text-[#738c86]">------</span>
+              <span class="text-[#8cb2d9]">Visits:</span>
+              <span class="font-silk text-[10px] text-[#7996b8]">------</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[#8cb5ab]">Uniq. Visitors:</span>
-              <span class="font-silk text-[10px] text-[#738c86]">------</span>
+              <span class="text-[#8cb2d9]">Uniq. Visitors:</span>
+              <span class="font-silk text-[10px] text-[#7996b8]">------</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[#8cb5ab]">On-site:</span>
-              <span id="onsite-readout" class="font-silk text-[10px] text-[#738c86]">------</span>
+              <span class="text-[#8cb2d9]">On-site:</span>
+              <span id="onsite-readout" class="font-silk text-[10px] text-[#7996b8]">------</span>
             </div>
           </div>
           <span class="visitor-coming-soon-badge" aria-label="Coming soon">COMING SOON</span>
         </div>
 
         <!-- 8. CURSOR & RAIN TOGGLE CHECKBOXES -->
-        <div class="retro-box p-1.5 text-[14px] leading-[1.2] space-y-0.5 text-[#b6ccc6]">
+        <div class="retro-box p-1.5 text-[14px] leading-[1.2] space-y-0.5 text-[#b6cce6]">
           <label class="flex items-center gap-1.5 cursor-pointer select-none">
-            <input id="opt-disable-rain" type="checkbox" class="accent-[#4df2c3] cursor-pointer" onchange="applyWidgetOptions()" />
+            <input id="opt-disable-rain" type="checkbox" class="accent-[#67d6ff] cursor-pointer" onchange="applyWidgetOptions()" />
             <span>Disable snow</span>
           </label>
         </div>
@@ -972,11 +1157,11 @@
     </div>
 
     <!-- Footer -->
-    <footer class="mt-auto pt-4 text-center text-[13px] leading-tight text-[#6d8781]">
+    <footer class="mt-auto pt-4 text-center text-[13px] leading-tight text-[#7996b8]">
       <div>(c) 2026 alqix. All Rights Reserved.</div>
       <div>
         <a href="mailto:me@alqix.com" class="indie-link">
-          me<span class="font-mono-tight text-[13.5px] text-[#7ae7cf]">@</span>alqix.com
+          me<span class="font-mono-tight text-[13.5px] text-[#79b8ff]">@</span>alqix.com
         </a>
       </div>
     </footer>
@@ -995,7 +1180,7 @@
         <button
           type="button"
           onclick="closeEntryModal()"
-          class="font-silk text-[9px] px-1.5 py-0.5 border border-[#48b89f] text-[#4df2c3] hover:bg-[#4df2c3]/15 cursor-pointer"
+          class="font-silk text-[9px] px-1.5 py-0.5 border border-[#4fa9e8] text-[#67d6ff] hover:bg-[#67d6ff]/15 cursor-pointer"
         >
           [CLOSE]
         </button>
@@ -1015,17 +1200,92 @@
       if (!rainCanvas) return;
       rainCanvas.width = window.innerWidth;
       rainCanvas.height = window.innerHeight;
-      const count = Math.max(30, Math.floor(window.innerWidth / 16));
+      const count = Math.max(36, Math.floor(window.innerWidth / 14));
       drops = Array.from({ length: count }, (_, i) => ({
         x: i * 16 + ((i * 13) % 14),
         y: (i * 53) % Math.max(200, window.innerHeight),
-        size: 2 + (i % 3),
-        speed: 0.55 + ((i * 0.23) % 1.15),
+        size: 1 + (i % 4),
+        speed: 0.42 + ((i * 0.19) % 1.05),
         swayPhase: (i * 0.7) % (Math.PI * 2),
-        swaySpeed: 0.012 + ((i % 7) * 0.0025),
-        swayAmp: 0.35 + ((i % 5) * 0.14),
-        alpha: 0.25 + ((i * 9) % 10) * 0.065
+        swaySpeed: 0.01 + ((i % 7) * 0.0022),
+        swayAmp: 0.35 + ((i % 5) * 0.16),
+        twinklePhase: (i * 1.1) % (Math.PI * 2),
+        twinkleSpeed: 0.035 + ((i % 5) * 0.01),
+        alpha: 0.32 + ((i * 9) % 10) * 0.062
       }));
+    }
+
+    function drawPixelFlake(ctx, x, y, tier, alpha) {
+      const coreAlpha = Math.min(0.96, alpha);
+      const rimAlpha = Math.min(0.78, alpha * 0.72);
+      const softAlpha = Math.min(0.45, alpha * 0.42);
+
+      if (tier === 1) {
+        ctx.fillStyle = `rgba(218, 248, 245, ${coreAlpha})`;
+        ctx.fillRect(x, y, 2, 2);
+        return;
+      }
+
+      if (tier === 2) {
+        ctx.fillStyle = `rgba(156, 238, 222, ${rimAlpha})`;
+        ctx.fillRect(x - 2, y, 2, 2);
+        ctx.fillRect(x + 2, y, 2, 2);
+        ctx.fillRect(x, y - 2, 2, 2);
+        ctx.fillRect(x, y + 2, 2, 2);
+
+        ctx.fillStyle = `rgba(235, 252, 250, ${coreAlpha})`;
+        ctx.fillRect(x, y, 2, 2);
+        return;
+      }
+
+      if (tier === 3) {
+        ctx.fillStyle = `rgba(110, 214, 198, ${softAlpha})`;
+        ctx.fillRect(x - 2, y - 2, 2, 2);
+        ctx.fillRect(x + 2, y - 2, 2, 2);
+        ctx.fillRect(x - 2, y + 2, 2, 2);
+        ctx.fillRect(x + 2, y + 2, 2, 2);
+
+        ctx.fillStyle = `rgba(164, 242, 226, ${rimAlpha})`;
+        ctx.fillRect(x - 4, y, 2, 2);
+        ctx.fillRect(x + 4, y, 2, 2);
+        ctx.fillRect(x, y - 4, 2, 2);
+        ctx.fillRect(x, y + 4, 2, 2);
+        ctx.fillRect(x - 2, y, 2, 2);
+        ctx.fillRect(x + 2, y, 2, 2);
+        ctx.fillRect(x, y - 2, 2, 2);
+        ctx.fillRect(x, y + 2, 2, 2);
+
+        ctx.fillStyle = `rgba(244, 255, 253, ${coreAlpha})`;
+        ctx.fillRect(x, y, 2, 2);
+        return;
+      }
+
+      ctx.fillStyle = `rgba(98, 204, 188, ${softAlpha})`;
+      ctx.fillRect(x - 4, y - 4, 2, 2);
+      ctx.fillRect(x + 4, y - 4, 2, 2);
+      ctx.fillRect(x - 4, y + 4, 2, 2);
+      ctx.fillRect(x + 4, y + 4, 2, 2);
+
+      ctx.fillStyle = `rgba(168, 245, 230, ${rimAlpha})`;
+      ctx.fillRect(x - 6, y, 2, 2);
+      ctx.fillRect(x + 6, y, 2, 2);
+      ctx.fillRect(x, y - 6, 2, 2);
+      ctx.fillRect(x, y + 6, 2, 2);
+      ctx.fillRect(x - 4, y, 2, 2);
+      ctx.fillRect(x + 4, y, 2, 2);
+      ctx.fillRect(x, y - 4, 2, 2);
+      ctx.fillRect(x, y + 4, 2, 2);
+      ctx.fillRect(x - 2, y - 4, 2, 2);
+      ctx.fillRect(x + 2, y - 4, 2, 2);
+      ctx.fillRect(x - 2, y + 4, 2, 2);
+      ctx.fillRect(x + 2, y + 4, 2, 2);
+
+      ctx.fillStyle = `rgba(246, 255, 253, ${coreAlpha})`;
+      ctx.fillRect(x - 2, y, 2, 2);
+      ctx.fillRect(x + 2, y, 2, 2);
+      ctx.fillRect(x, y - 2, 2, 2);
+      ctx.fillRect(x, y + 2, 2, 2);
+      ctx.fillRect(x, y, 2, 2);
     }
 
     function renderRain() {
@@ -1043,25 +1303,16 @@
         if (isRainActive) {
           for (const d of drops) {
             d.swayPhase += d.swaySpeed;
+            d.twinklePhase += d.twinkleSpeed;
             const drawX = Math.round(d.x + Math.sin(d.swayPhase) * d.swayAmp * 18);
             const drawY = Math.round(d.y);
-            const px = d.size;
+            const twinkleScale = 0.82 + 0.18 * Math.sin(d.twinklePhase);
 
-            rainCtx.fillStyle = `rgba(214, 245, 242, ${Math.min(0.95, d.alpha)})`;
-            rainCtx.fillRect(drawX, drawY, px, px);
-
-            // Pixel cross-arms on larger flakes for a crisp winter look
-            if (px >= 4) {
-              rainCtx.fillStyle = `rgba(143, 232, 214, ${Math.min(0.75, d.alpha * 0.75)})`;
-              rainCtx.fillRect(drawX - 2, drawY + 1, 2, 2);
-              rainCtx.fillRect(drawX + px, drawY + 1, 2, 2);
-              rainCtx.fillRect(drawX + 1, drawY - 2, 2, 2);
-              rainCtx.fillRect(drawX + 1, drawY + px, 2, 2);
-            }
+            drawPixelFlake(rainCtx, drawX, drawY, d.size, d.alpha * twinkleScale);
 
             d.y += d.speed;
-            if (d.y > rainCanvas.height + 10) {
-              d.y = -10;
+            if (d.y > rainCanvas.height + 14) {
+              d.y = -14;
               d.x = ((d.x + 37) % Math.max(100, rainCanvas.width));
             }
           }
@@ -1197,6 +1448,8 @@
         return {
           title: parsed.title.trim(),
           artist: typeof parsed.artist === 'string' ? parsed.artist.trim() : '',
+          album: typeof parsed.album === 'string' ? parsed.album.trim() : '',
+          year: typeof parsed.year === 'string' ? parsed.year.trim() : '',
           albumArtUrl: typeof parsed.albumArtUrl === 'string' ? parsed.albumArtUrl.trim() : '',
           playedAtMs: typeof parsed.playedAtMs === 'number' ? parsed.playedAtMs : null
         };
@@ -1213,6 +1466,8 @@
           JSON.stringify({
             title: track.title,
             artist: track.artist || '',
+            album: track.album || '',
+            year: track.year || '',
             albumArtUrl: track.albumArtUrl || '',
             playedAtMs: typeof track.playedAtMs === 'number' ? track.playedAtMs : null
           })
@@ -1270,33 +1525,78 @@
     function renderSongWidget(track, isNowPlaying) {
       const nameEl = document.getElementById('song-name');
       const subEl = document.getElementById('song-sub');
+      const artistEl = document.getElementById('song-artist');
+      const metaEl = document.getElementById('song-meta');
 
       if (!track || !track.title) {
         renderSongThumbnail('', '');
         if (nameEl) nameEl.textContent = 'No track loaded';
-        if (subEl) subEl.textContent = 'Awaiting Last.fm track data';
+        if (subEl) {
+          subEl.textContent = 'Awaiting Last.fm track data';
+          subEl.className = 'text-[11.5px] text-[#7996b8] truncate';
+        }
+        if (artistEl) {
+          artistEl.textContent = '';
+          artistEl.classList.add('hidden');
+        }
+        if (metaEl) {
+          metaEl.textContent = '';
+          metaEl.classList.add('hidden');
+        }
         return;
       }
 
       renderSongThumbnail(track.albumArtUrl, track.title);
       if (nameEl) nameEl.textContent = track.title;
+
       if (subEl) {
         if (isNowPlaying) {
-          subEl.textContent = track.artist
-            ? `Now playing • ${track.artist}`
-            : 'Now playing';
-        } else {
-          const ago = formatRelativePlayedAgo(track.playedAtMs);
-          if (track.artist && ago) {
-            subEl.textContent = `${track.artist} • ${ago}`;
-          } else if (track.artist) {
-            subEl.textContent = track.artist;
-          } else if (ago) {
-            subEl.textContent = `Played ${ago}`;
-          } else {
-            subEl.textContent = 'Last played on Last.fm';
-          }
+        subEl.textContent = '▶ Now playing';
+        subEl.className = 'text-[11px] font-mono-tight font-bold text-[#4df2c3] truncate';
+      } else {
+        const ago = formatRelativePlayedAgo(track.playedAtMs);
+          subEl.textContent = ago ? `Last played • ${ago}` : 'Last played on Last.fm';
+          subEl.className = 'text-[11px] text-[#7996b8] truncate';
         }
+      }
+
+      if (artistEl) {
+        if (track.artist) {
+          artistEl.textContent = track.artist;
+          artistEl.classList.remove('hidden');
+        } else {
+          artistEl.textContent = '';
+          artistEl.classList.add('hidden');
+        }
+      }
+
+      if (metaEl) {
+        const parts = [];
+        if (track.album) parts.push(track.album);
+        if (track.year) parts.push(track.year);
+        if (parts.length > 0) {
+          metaEl.textContent = parts.join(' • ');
+          metaEl.classList.remove('hidden');
+        } else {
+          metaEl.textContent = '';
+          metaEl.classList.add('hidden');
+        }
+      }
+    }
+
+    async function fetchTrackReleaseYear(trackTitle, artistName, apiKey) {
+      if (!trackTitle || !artistName || !apiKey) return '';
+      try {
+        const infoUrl = `https://ws.audioscrobbler.com/2.0/?method=track.getInfo&track=${encodeURIComponent(trackTitle)}&artist=${encodeURIComponent(artistName)}&api_key=${encodeURIComponent(apiKey)}&format=json`;
+        const res = await fetch(infoUrl, { cache: 'no-store' });
+        if (!res.ok) return '';
+        const data = await res.json();
+        const wikiDate = String(data?.track?.wiki?.published || '').trim();
+        const albumDate = String(data?.track?.album?.['@attr']?.position || '').trim();
+        const yearMatch = (wikiDate || albumDate).match(/\b(19\d{2}|20\d{2})\b/);
+        return yearMatch ? yearMatch[1] : '';
+      } catch (_) {
+        return '';
       }
     }
 
@@ -1322,10 +1622,19 @@
         const playedAtMs = !isNowPlaying && Number.isFinite(uts) && uts > 0
           ? uts * 1000
           : Date.now();
+        const title = latest.name.trim();
+        const artist = typeof latest.artist?.['#text'] === 'string' ? latest.artist['#text'].trim() : '';
+        const album = typeof latest.album?.['#text'] === 'string' ? latest.album['#text'].trim() : '';
+        const saved = readSavedLatestMusic();
+        const year = (saved && saved.title === title && saved.artist === artist && saved.year)
+          ? saved.year
+          : await fetchTrackReleaseYear(title, artist, apiKey);
 
         const trackObj = {
-          title: latest.name.trim(),
-          artist: typeof latest.artist?.['#text'] === 'string' ? latest.artist['#text'].trim() : '',
+          title,
+          artist,
+          album,
+          year,
           albumArtUrl: pickLastFmCover(latest.image),
           playedAtMs
         };
@@ -1584,7 +1893,7 @@
       const user = GITHUB_PROFILE_CONFIG.username || 'alqix';
       if (!githubRepos.length) {
         projEl.innerHTML = `
-          <div class="text-[14px] text-[#738c86]">
+          <div class="col-span-full text-[13px] text-[#738c86]">
             No public repositories found for <span class="text-[#57e5ca]">@${esc(user)}</span>.
           </div>
         `;
@@ -1596,30 +1905,42 @@
           const name = esc(repo.name || 'untitled-repo');
           const repoUrl = esc(repo.html_url || `https://github.com/${encodeURIComponent(user)}`);
           const stars = Number.isFinite(Number(repo.stargazers_count)) ? Number(repo.stargazers_count) : 0;
-          const rawDesc = repo.description
-            ? repo.description
-            : 'No description provided on GitHub.';
-          const langSuffix = repo.language ? ` [${repo.language}]` : '';
-          const desc = esc(`${rawDesc}${langSuffix}`);
+          const forks = Number.isFinite(Number(repo.forks_count)) ? Number(repo.forks_count) : 0;
+          const desc = esc(
+            repo.description
+              ? repo.description
+              : 'No description provided on GitHub.'
+          );
+          const langBadge = repo.language
+            ? `<span class="inline-flex items-center gap-1 font-mono-tight text-[9.5px] px-1 py-0.5 bg-[#071320] border border-[#223c57] text-[#9bd8f5] leading-none truncate"><span class="project-lang-dot"></span><span>${esc(repo.language)}</span></span>`
+            : `<span class="font-mono-tight text-[9.5px] px-1 py-0.5 bg-[#071320] border border-[#1a2e44] text-[#6d89a8] leading-none">code</span>`;
 
           return `
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-[#ffd86b] mr-1">☾</span>
-                  <a href="${repoUrl}" target="_blank" rel="noreferrer noopener" class="indie-link font-bold">
-                    ${name}
-                  </a>
-                </div>
-                <span class="inline-flex items-center gap-0.5 font-mono-tight text-[13px] font-bold text-[#ffd86b] shrink-0"><span class="text-[22px] leading-none">★</span><span class="leading-none translate-y-[3px]">${stars}</span></span>
+            <article class="project-card min-w-0">
+              <div class="flex items-center justify-between gap-1.5">
+                <a href="${repoUrl}" target="_blank" rel="noreferrer noopener" class="indie-link font-bold text-[12px] leading-none truncate">
+                  ${name}
+                </a>
+                <span class="inline-flex items-center justify-center gap-1 font-mono-tight text-[11px] font-bold text-[#ffd86b] bg-[#161206] border border-[#453812] px-1.5 py-[2px] leading-none tabular-nums shrink-0" title="Stars">
+                  <span class="text-[12px] leading-none -translate-y-[0.5px]">★</span>
+                  <span class="leading-none">${stars}</span>
+                </span>
               </div>
-              <div class="text-[14px] text-[#9bb5af] pl-3.5 leading-[1.16]">
+
+              <p class="text-[11px] text-[#b4cbc5] leading-[1.24] line-clamp-1 m-0" title="${desc}">
                 ${desc}
-                <a href="${repoUrl}" target="_blank" rel="noreferrer noopener" class="indie-link ml-1">
-                  Link
+              </p>
+
+              <div class="flex items-center justify-between gap-1.5 pt-0.5 border-t border-[#16293d]">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  ${langBadge}
+                  <span class="font-mono-tight text-[9.5px] text-[#6f8cab] leading-none shrink-0" title="Forks">⑂ ${forks}</span>
+                </div>
+                <a href="${repoUrl}" target="_blank" rel="noreferrer noopener" class="indie-link font-mono-tight text-[10px] leading-none shrink-0">
+                  link -&gt;
                 </a>
               </div>
-            </div>
+            </article>
           `;
         })
         .join('');
@@ -1631,7 +1952,7 @@
 
       if (projEl) {
         projEl.innerHTML = `
-          <div class="text-[14px] text-[#738c86]">
+          <div class="col-span-full text-[13px] text-[#738c86]">
             Fetching popular repositories from GitHub (@${esc(user)})...
           </div>
         `;
@@ -1671,7 +1992,7 @@
       } catch (err) {
         if (projEl) {
           projEl.innerHTML = `
-            <div class="text-[14px] text-[#e05555]">
+            <div class="col-span-full text-[13px] text-[#e05555]">
               Could not load GitHub repositories for @${esc(user)} (${esc(err && err.message ? err.message : 'network error')}).
             </div>
           `;
@@ -2171,6 +2492,65 @@
       isRainActive = !disableRain;
     }
 
+    const LIGHTS_OFF_STORAGE_KEY = 'alqix_lights_off_v1';
+    let lightsWarmupTimer = null;
+
+    function setLightsOff(off, persist = true) {
+      const isOff = Boolean(off);
+      const wasOff = document.body.classList.contains('lights-off');
+
+      if (lightsWarmupTimer) {
+        clearTimeout(lightsWarmupTimer);
+        lightsWarmupTimer = null;
+      }
+
+      document.body.classList.remove('lights-turning-on');
+      document.body.classList.toggle('lights-off', isOff);
+
+      if (!isOff && wasOff && persist) {
+        void document.body.offsetWidth;
+        document.body.classList.add('lights-turning-on');
+        lightsWarmupTimer = setTimeout(() => {
+          document.body.classList.remove('lights-turning-on');
+          lightsWarmupTimer = null;
+        }, 740);
+      }
+
+      const titleEl = document.getElementById('alqix-title-toggle');
+      if (titleEl) {
+        titleEl.setAttribute('aria-pressed', String(isOff));
+        titleEl.title = isOff ? 'Lights off — click to turn lights on' : 'Click to turn off the light';
+      }
+      if (persist) {
+        try {
+          window.localStorage.setItem(LIGHTS_OFF_STORAGE_KEY, isOff ? '1' : '0');
+        } catch (_) {}
+      }
+    }
+
+    function initTitleLightSwitch() {
+      const titleEl = document.getElementById('alqix-title-toggle');
+      if (!titleEl) return;
+
+      let savedOff = false;
+      try {
+        savedOff = window.localStorage.getItem(LIGHTS_OFF_STORAGE_KEY) === '1';
+      } catch (_) {}
+      setLightsOff(savedOff, false);
+
+      const toggle = () => {
+        setLightsOff(!document.body.classList.contains('lights-off'), true);
+      };
+
+      titleEl.addEventListener('click', toggle);
+      titleEl.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    }
+
     function getLunarPhaseInfo(date = new Date()) {
       const synodicMonth = 29.530588853;
       const msPerDay = 86400000;
@@ -2494,6 +2874,39 @@
       const ss = String(now.getSeconds()).padStart(2, '0');
       const clk = document.getElementById('clock-readout');
       if (clk) clk.textContent = `${hh}:${mm}:${ss}`;
+
+      const tzEl = document.getElementById('timezone-offset-label');
+      if (tzEl) {
+        const offsetMin = -now.getTimezoneOffset();
+        const sign = offsetMin >= 0 ? '+' : '-';
+        const absMin = Math.abs(offsetMin);
+        const hrs = Math.floor(absMin / 60);
+        const mins = absMin % 60;
+        tzEl.textContent = mins === 0
+          ? `UTC${sign}${hrs}`
+          : `UTC${sign}${hrs}:${String(mins).padStart(2, '0')}`;
+      }
+
+      const skyEl = document.getElementById('sky-vibe-note');
+      if (skyEl) {
+        const hour = now.getHours();
+        const snowDisabled = Boolean(document.getElementById('opt-disable-rain')?.checked);
+        let mood = 'quiet pixel snow & night watch';
+        if (snowDisabled) {
+          mood = hour >= 5 && hour < 18
+            ? 'clear sky • snow paused'
+            : 'still night sky • snow paused';
+        } else if (hour >= 0 && hour < 5) {
+          mood = 'late night drift • calm snow';
+        } else if (hour >= 5 && hour < 12) {
+          mood = 'morning frost • soft snow';
+        } else if (hour >= 12 && hour < 18) {
+          mood = 'afternoon flurries • light sky';
+        } else {
+          mood = 'evening dusk • steady snow';
+        }
+        skyEl.textContent = `Sky: ${mood}`;
+      }
     }
 
     document.addEventListener('click', e => {
@@ -2510,6 +2923,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initRain();
       renderRain();
+      initTitleLightSwitch();
       buildSections();
       refreshSystemStatuses();
       setInterval(refreshSystemStatuses, 60000);
