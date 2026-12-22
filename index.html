@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -67,6 +67,18 @@
 
     .font-silk {
       font-family: 'Silkscreen', 'Press Start 2P', monospace;
+    }
+
+    #discord-status-text {
+      font-family: 'Pixelify Sans', monospace;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      font-synthesis: none;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      font-smooth: never;
     }
 
     .font-vt {
@@ -432,11 +444,21 @@
       filter: brightness(0.68) contrast(1.04);
     }
 
+    body.lights-off .sys-hotel-kanji,
+    body.lights-off .sidebar-kanji-led {
+      color: #4a2335;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+      animation: none;
+      opacity: 0.72;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .alqix-top-banner,
       .alqix-top-banner::after,
       .alqix-letter-i,
-      body.lights-turning-on .alqix-top-banner {
+      body.lights-turning-on .alqix-top-banner,
+      .sys-hotel-kanji,
+      .sidebar-kanji-led {
         animation: none;
       }
     }
@@ -642,20 +664,65 @@
       font-size: 38px;
       line-height: 0.92;
       letter-spacing: 0.04em;
-      color: var(--pink-accent);
+      color: #ff8bc2;
       text-shadow:
-        0 0 12px rgba(255, 119, 183, 0.45),
-        0 2px 6px rgba(0, 0, 0, 0.9);
+        -1px -1px 0 #3a0d22,
+         1px -1px 0 #3a0d22,
+        -1px  1px 0 #3a0d22,
+         1px  1px 0 #3a0d22,
+         0px  0px 8px rgba(255, 119, 183, 0.9),
+         0px  0px 18px rgba(255, 72, 160, 0.65),
+         0px  0px 30px rgba(255, 42, 140, 0.35),
+         0px  2px 6px rgba(0, 0, 0, 0.95);
       background-image: repeating-linear-gradient(
         to bottom,
         transparent 0px,
-        transparent 3px,
-        rgba(8, 12, 14, 0.36) 3px,
-        rgba(8, 12, 14, 0.36) 4px
+        transparent 2px,
+        rgba(8, 12, 14, 0.34) 2px,
+        rgba(8, 12, 14, 0.34) 4px
       );
       -webkit-background-clip: text;
+      animation: kanjiLedPulse 3.6s steps(2, end) infinite;
+      transition: color 0.55s ease, text-shadow 0.55s ease, opacity 0.55s ease;
       pointer-events: none;
       user-select: none;
+    }
+
+    .sidebar-kanji-led {
+      display: inline-block;
+      color: #ff8bc2;
+      text-shadow:
+        0 0 6px rgba(255, 119, 183, 0.9),
+        0 0 14px rgba(255, 72, 160, 0.6);
+      animation: kanjiLedPulse 3.6s steps(2, end) infinite;
+      transition: color 0.55s ease, text-shadow 0.55s ease, opacity 0.55s ease;
+    }
+
+    @keyframes kanjiLedPulse {
+      0%, 100% {
+        opacity: 1;
+        filter: brightness(1.06);
+      }
+      48% {
+        opacity: 0.96;
+        filter: brightness(1);
+      }
+      50% {
+        opacity: 0.84;
+        filter: brightness(0.9);
+      }
+      52% {
+        opacity: 1;
+        filter: brightness(1.08);
+      }
+      86% {
+        opacity: 0.92;
+        filter: brightness(0.96);
+      }
+      88% {
+        opacity: 1;
+        filter: brightness(1.05);
+      }
     }
 
     /* Sidebar STARS rows */
@@ -697,7 +764,7 @@
       color: #ffffff;
     }
 
-    /* Big bouncing COMING SOON badge for cool sites */
+    /* Big bouncing YAKINDA badge for cool sites */
     .coming-soon-bounce {
       display: inline-flex;
       align-items: center;
@@ -725,7 +792,7 @@
       }
     }
 
-    /* Bouncing red COMING SOON badge for the bottom-right of the visitor counter box */
+    /* Bouncing red YAKINDA badge for the bottom-right of the visitor counter box */
     .visitor-coming-soon-badge {
       position: absolute;
       right: 5px;
@@ -752,6 +819,44 @@
       50% {
         transform: rotate(30deg) translateY(-4px);
       }
+    }
+
+    /* Last.fm badge hover/focus telemetry tooltip */
+    .lastfm-badge-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lastfm-stats-tooltip {
+      position: absolute;
+      top: calc(100% + 5px);
+      right: 0;
+      width: 242px;
+      padding: 7px 8px;
+      background: #060b11;
+      border: 1px solid #8f242e;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 92, 108, 0.14),
+        0 6px 18px rgba(0, 0, 0, 0.92);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.38;
+      color: #c4d7eb;
+      text-align: left;
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-2px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+      pointer-events: none;
+    }
+
+    .lastfm-badge-wrap:hover .lastfm-stats-tooltip,
+    .lastfm-badge-wrap:focus-within .lastfm-stats-tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -783,9 +888,9 @@
   <div class="relative z-10 mx-auto max-w-[820px] min-h-screen flex flex-col px-2 sm:px-3 pt-6 pb-8">
     <!-- Top chunky pixel header: alqix -->
     <header class="mt-2 mb-4 text-center select-none">
-      <h1 id="alqix-title-toggle" class="alqix-top-banner" role="button" tabindex="0" title="Click to toggle lights" aria-pressed="false">alq<span class="alqix-letter-i">i</span><span class="alqix-letter-x">x</span></h1>
+      <h1 id="alqix-title-toggle" class="alqix-top-banner" role="button" tabindex="0" title="Işıkları aç/kapat" aria-pressed="false">alq<span class="alqix-letter-i">i</span><span class="alqix-letter-x">x</span></h1>
       <div id="header-subline" class="mt-2 text-[14px] text-[#738c86] [text-shadow:0_0_10px_rgba(121,184,255,0.28)]" style="font-family: 'Pixelify Sans', monospace;">
-        <span>宇宙</span> • <span>HOMEPAGE</span>
+        <span>宇宙</span> • <span>ANA SAYFA</span>
       </div>
     </header>
 
@@ -793,34 +898,34 @@
     <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start mt-2 flex-1">
       <!-- LEFT MAIN COLUMN (8 cols) -->
       <main id="main-col" class="md:col-span-8 mt-0 flex flex-col gap-2 min-w-0">
-        <!-- 1. WELCOME TO ALQIX.COM! -->
+        <!-- 1. ALQIX.COM'A HOŞ GELDIN! -->
         <section id="box-welcome" class="retro-box">
           <div class="retro-bar">
             <h2 class="retro-bar-title">
               <svg class="w-8 h-8 text-[#ffd86b] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
               </svg>
-              WELCOME TO ALQIX.COM!
+              ALQIX.COM'A HOŞ GELDIN!
             </h2>
           </div>
 
           <div class="p-2">
-            <!-- Intro paragraph + Some quick facts -->
+            <!-- Intro paragraph + Bazı kısa bilgiler -->
             <div class="min-w-0 text-[13px] leading-[1.52] tracking-[-0.01em]">
               <p class="mb-2">
-                This is my little website and blog. It's inspired by dimden.dev. It was created for personal notes, blogs and small web experiments.
+                Merhaba, burası benim küçük, sakin web sitem ve blogum. dimden.dev'den ilham alarak tasarladım. Kişisel notlarım, blog yazılarım ve ufak web deneyleri için oluşturuldu.
               </p>
               <p class="mb-2">
-                I'm a developer who codes random tools, self-hosts Linux services, and learns guitar. You can find more about me on <a href="about" class="indie-link">about</a> page
+                Rastgele ufak araçlar kodlayan, Linux servisleri barındıran ve gitar öğrenen bir geliştiriciyim. Hakkımda daha fazlasını <a href="about" class="indie-link">hakkımda</a> sayfasında bulabilirsin.
               </p>
 
-              <div class="text-[#d4e8ff] font-semibold mb-1">Some quick facts:</div>
+              <div class="text-[#d4e8ff] font-semibold mb-1">Bazı kısa bilgiler:</div>
               <ul class="list-disc pl-4 space-y-1 text-[#c4d6d1]">
-                <li>I'm <span class="text-[#72d6ff]">alqix</span>, building and hosting projects on <span class="text-[#67d6ff]">alqix.com</span>.</li>
-                <li>I enjoy listening to Guns N' Roses, cycling, and quiet night rain.</li>
-                <li>I like experimenting with UI layouts, Linux, and lightweight utilities.</li>
-                <li>I spend time tinkering on my machine, listening music, chatting on <a href="https://t.me/alqixir" target="_blank" rel="noreferrer noopener" class="indie-link">Telegram</a>, or testing scripts.</li>
-                <li>I like playing guitar and keeping calm loops on while coding.</li>
+                <li>Ben <span class="text-[#72d6ff]">alqix</span>, <span class="text-[#67d6ff]">alqix.com</span> üzerinde projeler geliştiriyor ve barındırıyorum.</li>
+                <li>Müzik dinlemeyi (Guns N’ Roses favorim), gitar çalmayı öğrenmeyi, bisiklet sürmeyi ve yağan yağmuru izlemeyi oldukça seviyorum.</li>
+                <li>Linux’la uğraşmak, arayüzler tasarlamak, yeni şeyler denemek ve basit araçlar üzerinde çalışmaktan keyif alıyorum.</li>
+                <li>Zamanımı genelde bilgisayarımla uğraşarak, ders çalışarak, müzik dinleyerek (fazlasıyla), <a href="https://t.me/alqixir" target="_blank" rel="noreferrer noopener" class="indie-link">Telegram</a>'da sohbet ederek veya spor yaparak geçiririm.</li>
+                <li>Gitarın olduğu her şeye bayılıyorum ve genelde tüm zamanlarımda arka planda sakin melodiler loop’a alıp dinliyorum.</li>
               </ul>
             </div>
           </div>
@@ -862,7 +967,7 @@
         >
           <div class="h-12 sm:h-14 px-3 flex items-center justify-between gap-2 bg-gradient-to-r from-[#091a2e] via-[#0d2742] to-[#131936] text-[#c4d7eb] border-b border-[#274463]">
             <span class="text-[16px] leading-[1.12] text-[#d6e8fc] truncate" style="font-family: 'Pixelify Sans', monospace; -webkit-font-smoothing: none; -moz-osx-font-smoothing: grayscale; font-smooth: never;">
-              just <span class="text-[#6fd3ff] font-bold">HTML/CSS/JS</span> only • no bloat • no trackers • blah blah blah~
+              sadece <span class="text-[#6fd3ff] font-bold">HTML/CSS/JS</span> • şişkinlik yok • izleyici yok • falan filan~
             </span>
           </div>
         </div>
@@ -874,7 +979,7 @@
               <svg class="w-8 h-8 text-[#ffd86b] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
               </svg>
-              PROJECTS
+              PROJELER
             </h2>
             <a
               href="https://github.com/alqix"
@@ -899,12 +1004,12 @@
           </div>
         </section>
 
-        <!-- 6. SYSTEMS STATUS: OK + 宇宙 ACCENT -->
+        <!-- 6. SİSTEM DURUMU: OK + 宇宙 ACCENT -->
         <section id="box-sys-status" class="sys-status-box font-mono-tight">
           <div class="sys-hotel-kanji" aria-hidden="true">宇宙</div>
 
           <div class="px-3 pt-2.5 pb-1 text-[14px] leading-tight text-[#cfe2f7]">
-            Systems status: <span id="sys-summary-badge" class="sys-ok-glow">CHK</span>
+            Sistem durumu: <span id="sys-summary-badge" class="sys-ok-glow">CHK</span>
           </div>
 
           <div class="px-3 pb-3 pt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0.5 text-[14px] leading-[1.3] text-[#c2cfcb]">
@@ -915,7 +1020,7 @@
 
         <!-- Bottom-right pixel robot mascot graphic -->
         <div class="flex justify-end pr-1 pt-0.5">
-          <svg viewBox="0 0 84 54" class="w-20 h-auto" shape-rendering="crispEdges" aria-label="Pixel robot mascot">
+          <svg viewBox="0 0 84 54" class="w-20 h-auto" shape-rendering="crispEdges" aria-label="Piksel robot maskot">
             <rect x="16" y="47" width="54" height="4" fill="#101a1c" />
             <rect x="11" y="42" width="6" height="5" fill="#5e3a5e" />
             <rect x="68" y="43" width="7" height="4" fill="#3a4c5e" />
@@ -935,9 +1040,9 @@
       </main>
 
       <!-- RIGHT SIDEBAR COLUMN (4 cols) -->
-      <aside aria-label="Sidebar Widgets" class="md:col-span-4 mt-0 w-full flex flex-col gap-2 min-w-0">
-        <!-- 1. STARS NAVIGATION -->
-        <nav aria-label="BOOKMARKS Menu" class="retro-box">
+      <aside aria-label="Kenar Çubuğu Bileşenleri" class="md:col-span-4 mt-0 w-full flex flex-col gap-2 min-w-0">
+        <!-- 1. YER IMLERI NAVIGATION -->
+        <nav aria-label="YER IMLERI Menüsü" class="retro-box">
           <div class="retro-bar">
             <h2 class="retro-bar-title">
               <svg class="w-8 h-8 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
@@ -948,13 +1053,13 @@
                 <rect x="3" y="10" width="3" height="3" fill="#ff77b7" />
                 <rect x="10" y="10" width="3" height="3" fill="#57e5ca" />
               </svg>
-              BOOKMARKS
+              YER IMLERI
             </h2>
           </div>
           <div id="stars-list" class="p-1.5 space-y-0"></div>
         </nav>
 
-        <!-- 2. I'm ONLINE! (Live Discord Presence via Lanyard) -->
+        <!-- 2. ÇEVRIMIÇIYIM! (Live Discord Presence via Lanyard) -->
         <div class="retro-box p-1.5 text-center">
           <div
             id="discord-status-box"
@@ -964,30 +1069,50 @@
               id="discord-status-dot"
               class="w-2 h-2 bg-[#43e87c] inline-block shadow-[0_0_6px_#43e87c]"
             ></span>
-            <span id="discord-status-text" class="font-silk text-[11px] text-[#43e87c]">
-              CHECKING...
+            <span id="discord-status-text" class="text-[#43e87c]">
+              KONTROL EDILIYOR...
             </span>
           </div>
         </div>
 
-        <!-- 3. LAST SONG / CURRENT SONG -->
+        <!-- 3. SON ŞARKI / ŞU AN ÇALIYOR -->
         <div class="retro-box">
           <div class="px-2 py-1 border-b border-[#1b3047] flex items-center justify-between text-[13.5px]">
             <span class="text-[#b6cce6] inline-flex items-center gap-1">
               <span class="text-[#67d6ff] leading-none" aria-hidden="true">♪</span>
-              Last song:
+              Son şarkı:
             </span>
-            <a
-              id="lastfm-profile-badge"
-              href="https://www.last.fm/user/alqixir"
-              target="_blank"
-              rel="noreferrer noopener"
-              title="Open @alqixir on Last.fm"
-              aria-label="Open @alqixir on Last.fm"
-              class="inline-flex items-center px-1.5 py-0.5 bg-[#1b0507] border border-[#8f242e] text-[#ff5c6c] hover:text-white hover:border-[#ff5c6c] font-silk text-[9px] leading-none tracking-tight transition-colors"
-            >
-              Last.fm
-            </a>
+            <div class="lastfm-badge-wrap">
+              <a
+                id="lastfm-profile-badge"
+                href="https://www.last.fm/user/alqixir"
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label="Last.fm üzerinde @alqixir profilini aç"
+                aria-describedby="lastfm-stats-tooltip"
+                class="inline-flex items-center px-1.5 py-0.5 bg-[#1b0507] border border-[#8f242e] text-[#ff5c6c] hover:text-white hover:border-[#ff5c6c] font-silk text-[9px] leading-none tracking-tight transition-colors"
+              >
+                Last.fm
+              </a>
+              <div id="lastfm-stats-tooltip" role="tooltip" class="lastfm-stats-tooltip">
+                <div class="flex items-center justify-between gap-2 border-b border-[#3a1921] pb-1 mb-1.5">
+                  <span class="font-mono-tight font-bold text-[10.5px] tracking-wide text-[#ff7a87] shrink-0">@alqixir SCROBBLES</span>
+                  <span id="lfm-tip-total" class="font-mono-tight text-[10px] text-[#9bb7d6] text-right truncate">...</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[#8cb2d9]">Bugün:</span>
+                  <span id="lfm-tip-today" class="text-[#4df2c3] font-bold">...</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[#8cb2d9]">Seri:</span>
+                  <span id="lfm-tip-streak" class="text-[#ffd86b] font-bold">...</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-0.5 mt-0.5 border-t border-[#1b3047]/70">
+                  <span class="text-[#8cb2d9] shrink-0">#1 Hafta:</span>
+                  <span id="lfm-tip-top-artist" class="text-[#e2f0ff] font-bold truncate">...</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="p-2 flex items-center gap-2.5">
@@ -999,10 +1124,10 @@
             </div>
             <div class="min-w-0 flex-1 leading-[1.35] space-y-0.5 text-left">
               <div id="song-sub" class="text-[11px] font-semibold text-[#7996b8] truncate">
-                Awaiting live track data
+                Canlı parça verisi bekleniyor
               </div>
               <div id="song-name" class="text-[13px] font-bold text-[#e2f0ff] truncate">
-                No track loaded
+                Parça yüklenmedi
               </div>
               <div id="song-artist" class="text-[12px] text-[#9ec4ea] truncate"></div>
               <div id="song-meta" class="text-[10.5px] text-[#5e7b9c] truncate hidden"></div>
@@ -1010,26 +1135,26 @@
           </div>
         </div>
 
-        <!-- 4. COOL SITES + BIG BOUNCING COMING SOON -->
+        <!-- 4. HAVALI SİTELER + BIG BOUNCING YAKINDA -->
         <div class="retro-box p-2">
           <div class="flex items-center justify-between gap-2 py-1">
             <div class="flex-1 flex items-center justify-center py-1">
-              <span class="coming-soon-bounce">COMING SOON</span>
+              <span class="coming-soon-bounce">YAKINDA</span>
             </div>
             <div class="shrink-0 text-[12px] text-[#7996b8] leading-none text-right">
-              &lt;-- cool<br />sites
+              &lt;-- havalı<br />siteler
             </div>
           </div>
         </div>
 
-        <!-- 5. CURRENT STATUS -->
+        <!-- 5. MEVCUT DURUM -->
         <div class="retro-box p-2 relative">
           <a
             href="https://twitter.com/alqixir"
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="Open @alqixir on Twitter"
-            title="@alqixir on Twitter"
+            aria-label="Twitter üzerinde @alqixir profilini aç"
+            title="Twitter'da @alqixir"
             class="absolute top-1.5 right-2 text-[#1d9bf0] hover:text-[#67d6ff] transition-colors"
           >
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -1039,7 +1164,7 @@
 
           <div class="flex items-center justify-between text-[13.5px] mb-1 pr-4">
             <span class="text-[#b6cce6] inline-flex items-center gap-1">
-              Current status:
+              Mevcut durum:
             </span>
           </div>
 
@@ -1048,13 +1173,13 @@
               href="https://twitter.com/alqixir"
               target="_blank"
               rel="noreferrer noopener"
-              aria-label="Open @alqixir on Twitter"
+              aria-label="Twitter üzerinde @alqixir profilini aç"
               class="shrink-0 block"
             >
               <img
                 id="st-avatar"
                 src="https://unavatar.io/twitter/alqixir"
-                alt="@alqixir profile picture"
+                alt="@alqixir profil resmi"
                 onerror="this.onerror=null;this.src='https://placehold.co/64x64/0b1b1f/4df2c3?text=alqixir';"
                 class="w-8 h-8 border border-[#4fa9e8] bg-[#0a1826] object-cover hover:brightness-110"
               />
@@ -1073,7 +1198,7 @@
                     viewBox="0 0 24 24"
                     fill="currentColor"
                     shape-rendering="geometricPrecision"
-                    aria-label="Verified account"
+                    aria-label="Doğrulanmış hesap"
                   >
                     <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.21 6.77z" />
                   </svg>
@@ -1087,7 +1212,7 @@
                 rel="noreferrer noopener"
                 class="block text-[#c4d6d1] hover:text-white hover:underline mt-0.5 break-words"
               >
-                fetching latest @alqixir post...
+                son @alqixir gönderisi alınıyor...
               </a>
               <div id="st-mood" class="text-[13px] text-[#ffd86b] mt-0.5"></div>
             </div>
@@ -1103,27 +1228,27 @@
                 id="moon-phase-canvas"
                 width="112"
                 height="112"
-                aria-label="Realistic lunar phase rendering"
+                aria-label="Gerçekçi ay evresi görünümü"
                 class="w-14 h-14 rounded-full bg-transparent"
               ></canvas>
               <span>?</span>
             </div>
-            <div><span class="text-[#8cb2d9]">Phase:</span> <span id="moon-phase-label" class="text-[#ffd86b]">Waning Gibbous</span></div>
-            <div><span class="text-[#8cb2d9]">Azimuth:</span> <span id="moon-azimuth-label" class="text-[#c4d7eb]">118° 11'</span></div>
-            <div><span class="text-[#8cb2d9]">Altitude:</span> <span id="moon-altitude-label" class="text-[#c4d7eb]">49° 35'</span></div>
-            <div><span class="text-[#8cb2d9]">Time:</span> <span id="clock-readout" class="text-[#67d6ff]">03:37:00</span> <span id="timezone-offset-label" class="text-[11.5px] text-[#7996b8]">UTC+3</span></div>
+            <div><span class="text-[#8cb2d9]">Evre:</span> <span id="moon-phase-label" class="text-[#ffd86b]">Şişkin Ay (Küçülen)</span></div>
+            <div><span class="text-[#8cb2d9]">Azimut:</span> <span id="moon-azimuth-label" class="text-[#c4d7eb]">118° 11'</span></div>
+            <div><span class="text-[#8cb2d9]">Yükseklik:</span> <span id="moon-altitude-label" class="text-[#c4d7eb]">49° 35'</span></div>
+            <div><span class="text-[#8cb2d9]">Saat:</span> <span id="clock-readout" class="text-[#67d6ff]">03:37:00</span> <span id="timezone-offset-label" class="text-[11.5px] text-[#7996b8]">UTC+3</span></div>
             <div id="sky-vibe-note" class="pt-1 mt-1 border-t border-[#1b3047]/80 text-[11.5px] leading-[1.25] text-[#9ec4ea] italic">
-              Sky: quiet pixel snow &amp; night watch
+              Gökyüzü: sessiz piksel karı ve gece nöbeti
             </div>
           </div>
 
           <div class="border border-[#274463] bg-[#0a1522] p-1.5 text-center leading-tight">
             <div class="font-silk text-[11px] text-[#6fd3ff]">ALQIX</div>
-            <div class="font-silk text-[9px] text-[#ff77b7]">宇宙</div>
+            <div class="font-silk text-[10px] sidebar-kanji-led">宇宙</div>
           </div>
 
           <div class="border border-[#274463] bg-[#05080c] px-1.5 py-1 text-center text-[13.5px] text-[#67d6ff]">
-            &lt;-- explore alqix.com --&gt;
+            &lt;-- alqix.com'u keşfet --&gt;
           </div>
         </div>
 
@@ -1131,26 +1256,26 @@
         <div class="retro-box p-1.5 font-mono-tight text-[10.5px] leading-[1.25] space-y-0.5 select-none">
           <div class="opacity-45 grayscale space-y-0.5">
             <div class="flex items-center justify-between">
-              <span class="text-[#8cb2d9]">Visits:</span>
+              <span class="text-[#8cb2d9]">Ziyaret:</span>
               <span class="font-silk text-[10px] text-[#7996b8]">------</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[#8cb2d9]">Uniq. Visitors:</span>
+              <span class="text-[#8cb2d9]">Tekil Ziyaretçi:</span>
               <span class="font-silk text-[10px] text-[#7996b8]">------</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-[#8cb2d9]">On-site:</span>
+              <span class="text-[#8cb2d9]">Çevrimiçi:</span>
               <span id="onsite-readout" class="font-silk text-[10px] text-[#7996b8]">------</span>
             </div>
           </div>
-          <span class="visitor-coming-soon-badge" aria-label="Coming soon">COMING SOON</span>
+          <span class="visitor-coming-soon-badge" aria-label="Yakında">YAKINDA</span>
         </div>
 
         <!-- 8. CURSOR & RAIN TOGGLE CHECKBOXES -->
         <div class="retro-box p-1.5 text-[14px] leading-[1.2] space-y-0.5 text-[#b6cce6]">
           <label class="flex items-center gap-1.5 cursor-pointer select-none">
             <input id="opt-disable-rain" type="checkbox" class="accent-[#67d6ff] cursor-pointer" onchange="applyWidgetOptions()" />
-            <span>Disable snow</span>
+            <span>Kar yağmasın</span>
           </label>
         </div>
       </aside>
@@ -1158,7 +1283,7 @@
 
     <!-- Footer -->
     <footer class="mt-auto pt-4 text-center text-[13px] leading-tight text-[#7996b8]">
-      <div>(c) 2026 alqix. All Rights Reserved.</div>
+      <div>(c) 2026 alqix. Tüm Hakları Saklıdır.</div>
       <div>
         <a href="mailto:me@alqix.com" class="indie-link">
           me<span class="font-mono-tight text-[13.5px] text-[#79b8ff]">@</span>alqix.com
@@ -1176,13 +1301,13 @@
   >
     <div class="retro-box-active w-full max-w-lg max-h-[82vh] flex flex-col">
       <div class="retro-bar">
-        <span id="modal-heading" class="retro-bar-title">ENTRY</span>
+        <span id="modal-heading" class="retro-bar-title">YAZI</span>
         <button
           type="button"
           onclick="closeEntryModal()"
           class="font-silk text-[9px] px-1.5 py-0.5 border border-[#4fa9e8] text-[#67d6ff] hover:bg-[#67d6ff]/15 cursor-pointer"
         >
-          [CLOSE]
+          [KAPAT]
         </button>
       </div>
       <div id="modal-content" class="p-3 overflow-y-auto text-[15px] leading-[1.24] space-y-2"></div>
@@ -1371,16 +1496,16 @@
       [...LEFT_HOSTS, ...RIGHT_HOSTS].map(h => [
         h,
         isHostInactive(h)
-          ? { status: 'OFF', detail: 'Inactive placeholder service' }
-          : { status: 'CHK', detail: 'Checking...' }
+          ? { status: 'OFF', detail: 'Etkin olmayan yer tutucu servis' }
+          : { status: 'CHK', detail: 'Kontrol ediliyor...' }
       ])
     );
 
     const STARS_ITEMS = [
-      { label: 'Home', action: 'home' },
-      { label: 'About me', action: 'about', url: 'about' },
+      { label: 'Ana Sayfa', action: 'home' },
+      { label: 'Hakkımda', action: 'about', url: 'about' },
       { label: 'Blog', action: 'blog' },
-      { label: 'Bookshelf', action: 'bookshelf', url: 'bookshelf' },
+      { label: 'Kitaplık', action: 'bookshelf', url: 'bookshelf' },
       { label: 'Discord', action: 'link', url: 'https://discord.com/' },
       { label: 'Telegram', action: 'link', url: 'https://t.me/senolurdunyine' },
       { label: 'Guestbook', action: 'guestbook', url: 'https://alqix.atabook.org/' },
@@ -1398,6 +1523,7 @@
       apiKey: 'c57a599c9fa527dabcf2cf610d29939b'
     };
     const LATEST_MUSIC_STORAGE_KEY = 'alqix_latest_lastfm_music_v1';
+    const LASTFM_STATS_STORAGE_KEY = 'alqix_lastfm_tooltip_stats_v1';
     const TWEET_CACHE_STORAGE_PREFIX = 'alqix_own_tweets_cache_v1_';
     const TWEET_CACHE_TTL_MS = 30 * 60 * 1000;
     const IP_GEO_CACHE_STORAGE_KEY = 'alqix_ip_geo_coords_v1';
@@ -1408,28 +1534,28 @@
 
     const DISCORD_STATUS_STYLES = {
       online: {
-        label: "I'm ONLINE!",
+        label: 'ÇEVRIMIÇIYIM!',
         dot: '#43e87c',
         text: '#43e87c',
         border: '#2d7857',
         bg: '#091c14'
       },
       idle: {
-        label: "I'm IDLE",
+        label: 'BOŞTAYIM',
         dot: '#ffd86b',
         text: '#ffd86b',
         border: '#7a6328',
         bg: '#1c1709'
       },
       dnd: {
-        label: 'DO NOT DISTURB',
+        label: 'RAHATSIZ ETMEYIN',
         dot: '#ff5c5c',
         text: '#ff5c5c',
         border: '#7a2b2b',
         bg: '#1c0909'
       },
       offline: {
-        label: "I'm OFFLINE",
+        label: 'ÇEVRIMDIŞIYIM',
         dot: '#738c86',
         text: '#738c86',
         border: '#2c413e',
@@ -1480,13 +1606,13 @@
     function formatRelativePlayedAgo(playedAtMs) {
       if (!playedAtMs || !Number.isFinite(playedAtMs)) return '';
       const diffSec = Math.max(1, Math.floor((Date.now() - playedAtMs) / 1000));
-      if (diffSec < 60) return `${diffSec}s ago`;
+      if (diffSec < 60) return `${diffSec} sn önce`;
       const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return `${diffMin}m ago`;
+      if (diffMin < 60) return `${diffMin} dk önce`;
       const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return `${diffHr}h ago`;
+      if (diffHr < 24) return `${diffHr} sa önce`;
       const diffDay = Math.floor(diffHr / 24);
-      return `${diffDay}d ago`;
+      return `${diffDay} gün önce`;
     }
 
     function pickLastFmCover(images) {
@@ -1511,7 +1637,7 @@
       if (albumArtUrl && /^https:\/\//i.test(albumArtUrl)) {
         const img = document.createElement('img');
         img.src = albumArtUrl;
-        img.alt = titleText ? `${titleText} cover` : 'Album cover';
+        img.alt = titleText ? `${titleText} kapağı` : 'Albüm kapağı';
         img.className = 'w-full h-full object-cover';
         img.onerror = () => {
           thumbEl.textContent = '♪';
@@ -1530,9 +1656,9 @@
 
       if (!track || !track.title) {
         renderSongThumbnail('', '');
-        if (nameEl) nameEl.textContent = 'No track loaded';
+        if (nameEl) nameEl.textContent = 'Parça yüklenmedi';
         if (subEl) {
-          subEl.textContent = 'Awaiting Last.fm track data';
+          subEl.textContent = 'Last.fm parça verisi bekleniyor';
           subEl.className = 'text-[11.5px] text-[#7996b8] truncate';
         }
         if (artistEl) {
@@ -1551,11 +1677,11 @@
 
       if (subEl) {
         if (isNowPlaying) {
-        subEl.textContent = '▶ Now playing';
-        subEl.className = 'text-[11px] font-mono-tight font-bold text-[#4df2c3] truncate';
-      } else {
-        const ago = formatRelativePlayedAgo(track.playedAtMs);
-          subEl.textContent = ago ? `Last played • ${ago}` : 'Last played on Last.fm';
+          subEl.textContent = '▶ Şu an çalıyor';
+          subEl.className = 'text-[11px] font-mono-tight font-bold text-[#4df2c3] truncate';
+        } else {
+          const ago = formatRelativePlayedAgo(track.playedAtMs);
+          subEl.textContent = ago ? `Son çalınan • ${ago}` : "Last.fm'de son çalınan";
           subEl.className = 'text-[11px] text-[#7996b8] truncate';
         }
       }
@@ -1584,19 +1710,273 @@
       }
     }
 
-    async function fetchTrackReleaseYear(trackTitle, artistName, apiKey) {
-      if (!trackTitle || !artistName || !apiKey) return '';
+    function normalizeSearchToken(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\(feat\..*?\)|\[feat\..*?\]/gi, '')
+        .replace(/[^a-z0-9\u00c0-\u024f]+/g, ' ')
+        .trim();
+    }
+
+    function extractEarliestItunesReleaseYear(results, trackTitle, artistName) {
+      if (!Array.isArray(results) || results.length === 0) return '';
+      const normTrack = normalizeSearchToken(trackTitle);
+      const normArtist = normalizeSearchToken(artistName);
+
+      const scored = results
+        .map(item => {
+          if (!item || typeof item.releaseDate !== 'string') return null;
+          const yearMatch = item.releaseDate.match(/^(\d{4})-/);
+          if (!yearMatch) return null;
+          const year = Number(yearMatch[1]);
+          if (!Number.isFinite(year) || year < 1900 || year > 2100) return null;
+
+          const itemTrack = normalizeSearchToken(item.trackName);
+          const itemArtist = normalizeSearchToken(item.artistName);
+          const artistMatch =
+            normArtist &&
+            (itemArtist === normArtist ||
+              itemArtist.includes(normArtist) ||
+              normArtist.includes(itemArtist));
+          const trackMatch =
+            normTrack &&
+            (itemTrack === normTrack ||
+              itemTrack.includes(normTrack) ||
+              normTrack.includes(itemTrack));
+
+          let score = 0;
+          if (artistMatch) score += 4;
+          if (trackMatch) score += 4;
+          if (itemTrack === normTrack && itemArtist === normArtist) score += 3;
+
+          return { year, score };
+        })
+        .filter(Boolean);
+
+      if (!scored.length) return '';
+      const strongMatches = scored.filter(entry => entry.score >= 8);
+      const pool = strongMatches.length > 0 ? strongMatches : scored.filter(entry => entry.score >= 4);
+      if (!pool.length) return '';
+
+      pool.sort((a, b) => a.year - b.year);
+      return String(pool[0].year);
+    }
+
+    function fetchItunesJsonp(url) {
+      return new Promise(resolve => {
+        if (typeof document === 'undefined') {
+          resolve(null);
+          return;
+        }
+        const cbName = `__itunesYearCb_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (settled) return;
+          settled = true;
+          try {
+            delete window[cbName];
+          } catch (_) {
+            window[cbName] = undefined;
+          }
+          if (script.parentNode) {
+            script.parentNode.removeChild(script);
+          }
+        };
+
+        const timer = setTimeout(() => {
+          cleanup();
+          resolve(null);
+        }, 5000);
+
+        window[cbName] = payload => {
+          clearTimeout(timer);
+          cleanup();
+          resolve(payload);
+        };
+
+        script.onerror = () => {
+          clearTimeout(timer);
+          cleanup();
+          resolve(null);
+        };
+
+        const sep = url.includes('?') ? '&' : '?';
+        script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function fetchTrackReleaseYearFromItunes(trackTitle, artistName) {
+      if (!trackTitle || !artistName) return '';
+      const term = encodeURIComponent(`${artistName} ${trackTitle}`);
+      const endpoint = `https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=15`;
+
       try {
-        const infoUrl = `https://ws.audioscrobbler.com/2.0/?method=track.getInfo&track=${encodeURIComponent(trackTitle)}&artist=${encodeURIComponent(artistName)}&api_key=${encodeURIComponent(apiKey)}&format=json`;
-        const res = await fetch(infoUrl, { cache: 'no-store' });
-        if (!res.ok) return '';
-        const data = await res.json();
-        const wikiDate = String(data?.track?.wiki?.published || '').trim();
-        const albumDate = String(data?.track?.album?.['@attr']?.position || '').trim();
-        const yearMatch = (wikiDate || albumDate).match(/\b(19\d{2}|20\d{2})\b/);
-        return yearMatch ? yearMatch[1] : '';
+        const res = await fetch(endpoint, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const year = extractEarliestItunesReleaseYear(data?.results, trackTitle, artistName);
+          if (year) return year;
+        }
+      } catch (_) {}
+
+      const jsonpData = await fetchItunesJsonp(endpoint);
+      return extractEarliestItunesReleaseYear(jsonpData?.results, trackTitle, artistName);
+    }
+
+    function localDayKeyFromMs(ms) {
+      const d = new Date(ms);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function computeScrobbleDayStats(tracksList, nowMs = Date.now()) {
+      const items = Array.isArray(tracksList) ? tracksList : (tracksList ? [tracksList] : []);
+      const todayKey = localDayKeyFromMs(nowMs);
+      const activeDayKeys = new Set();
+      let todayCount = 0;
+
+      for (const item of items) {
+        if (!item) continue;
+        const isNow = item['@attr']?.nowplaying === 'true';
+        const uts = Number(item?.date?.uts);
+        const tsMs = isNow ? nowMs : (Number.isFinite(uts) && uts > 0 ? uts * 1000 : null);
+        if (!tsMs) continue;
+        const key = localDayKeyFromMs(tsMs);
+        activeDayKeys.add(key);
+        if (key === todayKey) {
+          todayCount += 1;
+        }
+      }
+
+      // Count consecutive days with scrobbles anchored at today (or yesterday if none yet today)
+      const dayMs = 86400000;
+      const startOffset = activeDayKeys.has(todayKey) ? 0 : 1;
+      let streakDays = 0;
+      for (let offset = startOffset; offset < 365; offset++) {
+        const probeKey = localDayKeyFromMs(nowMs - offset * dayMs);
+        if (activeDayKeys.has(probeKey)) {
+          streakDays += 1;
+        } else {
+          break;
+        }
+      }
+
+      return { todayCount, streakDays };
+    }
+
+    function renderLastFmStatsTooltip(stats) {
+      const totalEl = document.getElementById('lfm-tip-total');
+      const todayEl = document.getElementById('lfm-tip-today');
+      const streakEl = document.getElementById('lfm-tip-streak');
+      const artistEl = document.getElementById('lfm-tip-top-artist');
+
+      if (!stats) {
+        if (totalEl) totalEl.textContent = '--';
+        if (todayEl) todayEl.textContent = '0 dinleme';
+        if (streakEl) streakEl.textContent = '0g';
+        if (artistEl) artistEl.textContent = 'ulaşılamıyor';
+        return;
+      }
+
+      if (totalEl) {
+        const totalNum = Number(stats.totalScrobbles);
+        totalEl.textContent = Number.isFinite(totalNum) && totalNum > 0
+          ? `${totalNum.toLocaleString('tr-TR')} toplam`
+          : '';
+      }
+      if (todayEl) {
+        const c = Number(stats.todayCount) || 0;
+        todayEl.textContent = `${c} scrobble`;
+      }
+      if (streakEl) {
+        const s = Number(stats.streakDays) || 0;
+        streakEl.textContent = s > 0 ? `${s}g seri` : '0g';
+      }
+      if (artistEl) {
+        const name = String(stats.topArtistName || '').trim();
+        const plays = Number(stats.topArtistPlays) || 0;
+        if (name) {
+          artistEl.textContent = plays > 0 ? `${name} (${plays})` : name;
+          artistEl.title = plays > 0 ? `${name} — bu hafta ${plays} dinleme` : name;
+        } else {
+          artistEl.textContent = 'bu hafta yok';
+          artistEl.title = '';
+        }
+      }
+    }
+
+    function readSavedLastFmStats() {
+      try {
+        const raw = window.localStorage.getItem(LASTFM_STATS_STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
       } catch (_) {
-        return '';
+        return null;
+      }
+    }
+
+    function saveLastFmStats(stats) {
+      if (!stats) return;
+      try {
+        window.localStorage.setItem(LASTFM_STATS_STORAGE_KEY, JSON.stringify(stats));
+      } catch (_) {}
+    }
+
+    async function updateLastFmTooltipStats() {
+      const user = (LASTFM_CONFIG.username || '').trim();
+      const apiKey = (LASTFM_CONFIG.apiKey || '').trim();
+      if (!user || !apiKey) return;
+
+      const recentUrl = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(user)}&api_key=${encodeURIComponent(apiKey)}&format=json&limit=200`;
+      const topArtistsUrl = `https://ws.audioscrobbler.com/2.0/?method=user.gettopartists&user=${encodeURIComponent(user)}&api_key=${encodeURIComponent(apiKey)}&period=7day&limit=1&format=json`;
+
+      try {
+        const [recentRes, topRes] = await Promise.all([
+          fetch(recentUrl, { cache: 'no-store' }),
+          fetch(topArtistsUrl, { cache: 'no-store' })
+        ]);
+
+        let todayCount = 0;
+        let streakDays = 0;
+        let totalScrobbles = 0;
+
+        if (recentRes.ok) {
+          const recentJson = await recentRes.json();
+          const tracks = recentJson?.recenttracks?.track || [];
+          const dayStats = computeScrobbleDayStats(tracks);
+          todayCount = dayStats.todayCount;
+          streakDays = dayStats.streakDays;
+          totalScrobbles = Number(recentJson?.recenttracks?.['@attr']?.total) || 0;
+        }
+
+        let topArtistName = '';
+        let topArtistPlays = 0;
+        if (topRes.ok) {
+          const topJson = await topRes.json();
+          const artists = topJson?.topartists?.artist;
+          const topOne = Array.isArray(artists) ? artists[0] : artists;
+          if (topOne && typeof topOne.name === 'string') {
+            topArtistName = topOne.name.trim();
+            topArtistPlays = Number(topOne.playcount) || 0;
+          }
+        }
+
+        const statsObj = {
+          todayCount,
+          streakDays,
+          totalScrobbles,
+          topArtistName,
+          topArtistPlays
+        };
+        saveLastFmStats(statsObj);
+        renderLastFmStatsTooltip(statsObj);
+      } catch (_) {
+        renderLastFmStatsTooltip(readSavedLastFmStats());
       }
     }
 
@@ -1628,7 +2008,7 @@
         const saved = readSavedLatestMusic();
         const year = (saved && saved.title === title && saved.artist === artist && saved.year)
           ? saved.year
-          : await fetchTrackReleaseYear(title, artist, apiKey);
+          : await fetchTrackReleaseYearFromItunes(title, artist);
 
         const trackObj = {
           title,
@@ -1846,7 +2226,7 @@
         );
       }
 
-      return htmlParts.join('') || '<p class="text-[#738c86]">Empty markdown file.</p>';
+      return htmlParts.join('') || '<p class="text-[#738c86]">Boş markdown dosyası.</p>';
     }
 
     async function discoverMarkdownFiles() {
@@ -1894,7 +2274,7 @@
       if (!githubRepos.length) {
         projEl.innerHTML = `
           <div class="col-span-full text-[13px] text-[#738c86]">
-            No public repositories found for <span class="text-[#57e5ca]">@${esc(user)}</span>.
+            <span class="text-[#57e5ca]">@${esc(user)}</span> için herkese açık depo bulunamadı.
           </div>
         `;
         return;
@@ -1902,18 +2282,18 @@
 
       projEl.innerHTML = githubRepos
         .map(repo => {
-          const name = esc(repo.name || 'untitled-repo');
+          const name = esc(repo.name || 'isimsiz-depo');
           const repoUrl = esc(repo.html_url || `https://github.com/${encodeURIComponent(user)}`);
           const stars = Number.isFinite(Number(repo.stargazers_count)) ? Number(repo.stargazers_count) : 0;
           const forks = Number.isFinite(Number(repo.forks_count)) ? Number(repo.forks_count) : 0;
           const desc = esc(
             repo.description
               ? repo.description
-              : 'No description provided on GitHub.'
+              : "GitHub'da açıklama girilmemiş."
           );
           const langBadge = repo.language
             ? `<span class="inline-flex items-center gap-1 font-mono-tight text-[9.5px] px-1 py-0.5 bg-[#071320] border border-[#223c57] text-[#9bd8f5] leading-none truncate"><span class="project-lang-dot"></span><span>${esc(repo.language)}</span></span>`
-            : `<span class="font-mono-tight text-[9.5px] px-1 py-0.5 bg-[#071320] border border-[#1a2e44] text-[#6d89a8] leading-none">code</span>`;
+            : `<span class="font-mono-tight text-[9.5px] px-1 py-0.5 bg-[#071320] border border-[#1a2e44] text-[#6d89a8] leading-none">kod</span>`;
 
           return `
             <article class="project-card min-w-0">
@@ -1921,7 +2301,7 @@
                 <a href="${repoUrl}" target="_blank" rel="noreferrer noopener" class="indie-link font-bold text-[12px] leading-none truncate">
                   ${name}
                 </a>
-                <span class="inline-flex items-center justify-center gap-1 font-mono-tight text-[11px] font-bold text-[#ffd86b] bg-[#161206] border border-[#453812] px-1.5 py-[2px] leading-none tabular-nums shrink-0" title="Stars">
+                <span class="inline-flex items-center justify-center gap-1 font-mono-tight text-[11px] font-bold text-[#ffd86b] bg-[#161206] border border-[#453812] px-1.5 py-[2px] leading-none tabular-nums shrink-0" title="Yıldızlar">
                   <span class="text-[12px] leading-none -translate-y-[0.5px]">★</span>
                   <span class="leading-none">${stars}</span>
                 </span>
@@ -1934,10 +2314,10 @@
               <div class="flex items-center justify-between gap-1.5 pt-0.5 border-t border-[#16293d]">
                 <div class="flex items-center gap-1.5 min-w-0">
                   ${langBadge}
-                  <span class="font-mono-tight text-[9.5px] text-[#6f8cab] leading-none shrink-0" title="Forks">⑂ ${forks}</span>
+                  <span class="font-mono-tight text-[9.5px] text-[#6f8cab] leading-none shrink-0" title="Çatallar">⑂ ${forks}</span>
                 </div>
                 <a href="${repoUrl}" target="_blank" rel="noreferrer noopener" class="indie-link font-mono-tight text-[10px] leading-none shrink-0">
-                  link -&gt;
+                  bağlantı -&gt;
                 </a>
               </div>
             </article>
@@ -1953,7 +2333,7 @@
       if (projEl) {
         projEl.innerHTML = `
           <div class="col-span-full text-[13px] text-[#738c86]">
-            Fetching popular repositories from GitHub (@${esc(user)})...
+            GitHub'dan (@${esc(user)}) popüler depolar alınıyor...
           </div>
         `;
       }
@@ -1965,12 +2345,12 @@
         });
 
         if (!res.ok) {
-          throw new Error(`GitHub API returned ${res.status}`);
+          throw new Error(`GitHub API ${res.status} döndürdü`);
         }
 
         const data = await res.json();
         if (!Array.isArray(data)) {
-          throw new Error('Unexpected GitHub response format');
+          throw new Error('Beklenmeyen GitHub yanıt biçimi');
         }
 
         const filtered = data.filter(repo =>
@@ -1993,7 +2373,7 @@
         if (projEl) {
           projEl.innerHTML = `
             <div class="col-span-full text-[13px] text-[#e05555]">
-              Could not load GitHub repositories for @${esc(user)} (${esc(err && err.message ? err.message : 'network error')}).
+              @${esc(user)} için GitHub depoları yüklenemedi (${esc(err && err.message ? err.message : 'ağ hatası')}).
             </div>
           `;
         }
@@ -2004,7 +2384,7 @@
       const blogEl = document.getElementById('blog-entries');
       const repoLabel = `${BLOG_CONFIG.githubOwner}/${BLOG_CONFIG.githubRepo}`;
       if (blogEl) {
-        blogEl.innerHTML = `<li class="text-[#738c86]">Loading index.json from ${esc(repoLabel)}...</li>`;
+        blogEl.innerHTML = `<li class="text-[#738c86]">${esc(repoLabel)} deposundan index.json yükleniyor...</li>`;
       }
 
       const files = await discoverMarkdownFiles();
@@ -2080,7 +2460,7 @@
 
       if (!dynamicPosts.length) {
         const repoLabel = `${BLOG_CONFIG.githubOwner}/${BLOG_CONFIG.githubRepo}`;
-        blogEl.innerHTML = `<li class="text-[#738c86]">No .md posts found in ${esc(repoLabel)} yet.</li>`;
+        blogEl.innerHTML = `<li class="text-[#738c86]">${esc(repoLabel)} deposunda henüz .md yazısı bulunamadı.</li>`;
         return;
       }
 
@@ -2149,7 +2529,7 @@
       const inactive = isHostInactive(host);
       const st = hostStates[host] || {
         status: inactive ? 'OFF' : 'CHK',
-        detail: inactive ? 'Inactive placeholder service' : 'Checking...'
+        detail: inactive ? 'Etkin olmayan yer tutucu servis' : 'Kontrol ediliyor...'
       };
       const code = inactive ? 'OFF' : String(st.status || 'NA').toUpperCase();
       let codeToneClass = inactive ? 'sys-code-crt sys-code-inactive' : 'sys-code-crt sys-code-na';
@@ -2191,13 +2571,13 @@
 
     async function probeHost(host) {
       if (isHostInactive(host)) {
-        hostStates[host] = { status: 'OFF', detail: 'Inactive placeholder service' };
+        hostStates[host] = { status: 'OFF', detail: 'Etkin olmayan yer tutucu servis' };
         return;
       }
 
       const url = HOST_URLS[host];
       if (!url) {
-        hostStates[host] = { status: 'ERR', detail: 'No endpoint configured' };
+        hostStates[host] = { status: 'ERR', detail: 'Uç nokta yapılandırılmadı' };
         return;
       }
 
@@ -2212,9 +2592,9 @@
           signal: controller ? controller.signal : undefined
         });
         const ms = Math.round(performance.now() - start);
-        hostStates[host] = { status: 'OK', detail: `Reachable (${ms}ms)` };
+        hostStates[host] = { status: 'OK', detail: `Erişilebilir (${ms}ms)` };
       } catch (_) {
-        hostStates[host] = { status: 'ERR', detail: 'Unreachable or timed out' };
+        hostStates[host] = { status: 'ERR', detail: 'Erişilemiyor veya zaman aşımı' };
       } finally {
         if (timer) clearTimeout(timer);
       }
@@ -2293,17 +2673,17 @@
     }
 
     function formatTweetRelativeAge(dateInput) {
-      if (!dateInput) return ' • recent';
+      if (!dateInput) return ' • yakın zamanda';
       const ts = Date.parse(dateInput);
-      if (!Number.isFinite(ts)) return ' • recent';
+      if (!Number.isFinite(ts)) return ' • yakın zamanda';
       const diffSec = Math.max(1, Math.floor((Date.now() - ts) / 1000));
-      if (diffSec < 60) return ` • ${diffSec}s`;
+      if (diffSec < 60) return ` • ${diffSec}sn`;
       const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return ` • ${diffMin}m`;
+      if (diffMin < 60) return ` • ${diffMin}dk`;
       const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return ` • ${diffHr}h`;
+      if (diffHr < 24) return ` • ${diffHr}sa`;
       const diffDay = Math.floor(diffHr / 24);
-      return ` • ${diffDay}d`;
+      return ` • ${diffDay}g`;
     }
 
     function cleanTweetPlainText(raw) {
@@ -2465,7 +2845,7 @@
       const moodEl = document.getElementById('st-mood');
 
       if (txtEl && manual) {
-        txtEl.textContent = 'fetching latest @alqixir own post...';
+        txtEl.textContent = 'son @alqixir gönderisi alınıyor...';
       }
 
       const posts = await fetchStrictAlqixirOwnPosts('alqixir');
@@ -2480,10 +2860,10 @@
       } else {
         if (ageEl) ageEl.textContent = ' • --';
         if (txtEl) {
-          txtEl.textContent = 'Could not reach public @alqixir feed (no retweets shown).';
+          txtEl.textContent = 'Herkese açık @alqixir akışına ulaşılamadı (retweet gösterilmiyor).';
           txtEl.setAttribute('href', 'https://twitter.com/alqixir');
         }
-        if (moodEl) moodEl.textContent = '⚠ X/RSS mirrors blocked or empty';
+        if (moodEl) moodEl.textContent = '⚠ X/RSS yansıları engelli veya boş';
       }
     }
 
@@ -2519,7 +2899,7 @@
       const titleEl = document.getElementById('alqix-title-toggle');
       if (titleEl) {
         titleEl.setAttribute('aria-pressed', String(isOff));
-        titleEl.title = isOff ? 'Lights off — click to turn lights on' : 'Click to turn off the light';
+        titleEl.title = isOff ? 'Işıklar kapalı — açmak için tıkla' : 'Işıkları kapatmak için tıkla';
       }
       if (persist) {
         try {
@@ -2558,15 +2938,15 @@
       const daysSince = (date.getTime() - knownNewMoonMs) / msPerDay;
       const phase = (((daysSince % synodicMonth) + synodicMonth) % synodicMonth) / synodicMonth;
 
-      let label = 'Waning Gibbous';
-      if (phase < 0.03 || phase >= 0.97) label = 'New Moon';
-      else if (phase < 0.22) label = 'Waxing Crescent';
-      else if (phase < 0.28) label = 'First Quarter';
-      else if (phase < 0.47) label = 'Waxing Gibbous';
-      else if (phase < 0.53) label = 'Full Moon';
-      else if (phase < 0.72) label = 'Waning Gibbous';
-      else if (phase < 0.78) label = 'Last Quarter';
-      else label = 'Waning Crescent';
+      let label = 'Şişkin Ay (Küçülen)';
+      if (phase < 0.03 || phase >= 0.97) label = 'Yeni Ay';
+      else if (phase < 0.22) label = 'Hilal (Büyüyen)';
+      else if (phase < 0.28) label = 'İlk Dördün';
+      else if (phase < 0.47) label = 'Şişkin Ay (Büyüyen)';
+      else if (phase < 0.53) label = 'Dolunay';
+      else if (phase < 0.72) label = 'Şişkin Ay (Küçülen)';
+      else if (phase < 0.78) label = 'Son Dördün';
+      else label = 'Hilal (Küçülen)';
 
       return { phase, label };
     }
@@ -2891,21 +3271,21 @@
       if (skyEl) {
         const hour = now.getHours();
         const snowDisabled = Boolean(document.getElementById('opt-disable-rain')?.checked);
-        let mood = 'quiet pixel snow & night watch';
+        let mood = 'sessiz piksel karı ve gece nöbeti';
         if (snowDisabled) {
           mood = hour >= 5 && hour < 18
-            ? 'clear sky • snow paused'
-            : 'still night sky • snow paused';
+            ? 'açık gökyüzü • kar durduruldu'
+            : 'durgun gece göğü • kar durduruldu';
         } else if (hour >= 0 && hour < 5) {
-          mood = 'late night drift • calm snow';
+          mood = 'gece yarısı esintisi • sakin kar';
         } else if (hour >= 5 && hour < 12) {
-          mood = 'morning frost • soft snow';
+          mood = 'sabah ayazı • hafif kar';
         } else if (hour >= 12 && hour < 18) {
-          mood = 'afternoon flurries • light sky';
+          mood = 'öğleden sonra kar serpintisi • aydınlık gök';
         } else {
-          mood = 'evening dusk • steady snow';
+          mood = 'akşam alacakaranlığı • düzenli kar';
         }
-        skyEl.textContent = `Sky: ${mood}`;
+        skyEl.textContent = `Gökyüzü: ${mood}`;
       }
     }
 
@@ -2937,8 +3317,11 @@
       loadGitHubRepositories();
       syncAlqixirOwnTweets(false);
       renderSongWidget(readSavedLatestMusic(), false);
+      renderLastFmStatsTooltip(readSavedLastFmStats());
       updateLastFmTrack();
+      updateLastFmTooltipStats();
       setInterval(updateLastFmTrack, 30000);
+      setInterval(updateLastFmTooltipStats, 120000);
       updateDiscordPresence();
       setInterval(updateDiscordPresence, 30000);
     });
